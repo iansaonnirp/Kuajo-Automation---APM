@@ -269,7 +269,7 @@
 </Rung>
 <Rung Number="5" Type="N">
 <Text>
-<![CDATA[GRT(TT226,Receta.TMax)OTL(Falla_TT);]]>
+<![CDATA[GRT(TT226,Receta.TMax)GRT(SIM_TT,Receta.TMax)OTL(Falla_TT);]]>
 </Text>
 </Rung>
 <Rung Number="6" Type="N">
@@ -649,7 +649,7 @@
 </Rung>
 <Rung Number="5" Type="N">
 <Text>
-<![CDATA[XIC(Ensayo.0)ONS(Ensayo.1)CLR(Ensayo_N)OTL(HMI_Start);]]>
+<![CDATA[XIC(Ensayo.0)ONS(Ensayo.1)CLR(Ensayo_N)OTL(HMI_Ack)OTU(LoteListo)OTU(HMI_LoteAck)CLR(G1)OTL(G1.0)CLR(N_Caja)OTU(K_Tope)OTU(CajaSalio)RES(T_Llenado);]]>
 </Text>
 </Rung>
 <Rung Number="6" Type="N">
@@ -670,6 +670,11 @@
 <Rung Number="9" Type="N">
 <Text>
 <![CDATA[XIC(Ensayo.0)GEQ(Ensayo_N,4)OTU(Ensayo.0);]]>
+</Text>
+</Rung>
+<Rung Number="10" Type="N">
+<Text>
+<![CDATA[XIC(Ensayo.0)XIO(Marcha)XIO(FallaActiva)OTL(HMI_Start);]]>
 </Text>
 </Rung>
 </RLLContent>

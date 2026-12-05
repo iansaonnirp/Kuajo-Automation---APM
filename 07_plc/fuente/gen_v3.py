@@ -25,13 +25,18 @@ for a,b in [('OTL(XY232B)','OTL(K_Tope)'),('OTU(XY232B)','OTU(K_Tope)'),('OTE(XY
 # --- recetas: 3 recetas
 sub('R40_Recetas_Lote_Simulacion','LIM(1,HMI_Receta,2)[EQU(HMI_Receta,1) COP(Recetas[0],Receta,1) ,EQU(HMI_Receta,2) COP(Recetas[1],Receta,1) ]',
     'LIM(1,HMI_Receta,3)[EQU(HMI_Receta,1) COP(Recetas[0],Receta,1) ,EQU(HMI_Receta,2) COP(Recetas[1],Receta,1) ,EQU(HMI_Receta,3) COP(Recetas[2],Receta,1) ]')
+# --- R10: Falla_TT requiere TT226 y SIM_TT > TMax (al pasar Y1->Y3 TT226 quedaba en 20 > 12)
+sub('R10_G3_Marcha_Fallas','GRT(TT226,Receta.TMax)OTL(Falla_TT);','GRT(TT226,Receta.TMax)GRT(SIM_TT,Receta.TMax)OTL(Falla_TT);')
 # --- modo ensayo: Ensayo = 1 corre 2 lotes Y1 y luego 2 lotes Y3 sin intervención
 routines['R40_Recetas_Lote_Simulacion']+=[
- 'XIC(Ensayo.0)ONS(Ensayo.1)CLR(Ensayo_N)OTL(HMI_Start);',
+ # flanco de subida: reconoce fallas, reinicia GRAFCET G1 a E0 y descarta el lote anterior
+ 'XIC(Ensayo.0)ONS(Ensayo.1)CLR(Ensayo_N)OTL(HMI_Ack)OTU(LoteListo)OTU(HMI_LoteAck)CLR(G1)OTL(G1.0)CLR(N_Caja)OTU(K_Tope)OTU(CajaSalio)RES(T_Llenado);',
  'XIC(Ensayo.0)XIC(G1.11)ONS(Ensayo.2)ADD(Ensayo_N,1,Ensayo_N)OTL(HMI_LoteAck);',
  'XIC(Ensayo.0)XIC(G1.0)XIO(LoteListo)LES(Ensayo_N,2)MOV(1,HMI_Receta)OTL(HMI_CargarLote);',
  'XIC(Ensayo.0)XIC(G1.0)XIO(LoteListo)GEQ(Ensayo_N,2)LES(Ensayo_N,4)MOV(3,HMI_Receta)OTL(HMI_CargarLote);',
  'XIC(Ensayo.0)GEQ(Ensayo_N,4)OTU(Ensayo.0);',
+ # arranque automático mientras dure el ensayo (si no hay falla activa)
+ 'XIC(Ensayo.0)XIO(Marcha)XIO(FallaActiva)OTL(HMI_Start);',
 ]
 # --- selección de línea (antes de G1)
 routines['R05_Seleccion_Linea']=[
