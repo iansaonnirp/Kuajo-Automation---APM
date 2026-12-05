@@ -1,0 +1,115 @@
+=== MainRoutine ===
+JSR(R01_Entradas_NX,0);
+JSR(R10_G3_Marcha_Fallas,0);
+JSR(R20_G1_Transiciones,0);
+JSR(R21_G1_Acciones,0);
+JSR(R30_G2_Nivel,0);
+JSR(R40_Recetas_Lote_Simulacion,0);
+JSR(R60_Robot,0);
+JSR(R99_Salidas_NX,0);
+
+=== R01_Entradas_NX ===
+GRT(NX_YS232,0.5)OTE(YS232);
+GRT(NX_ZSC232,0.5)OTE(ZSC232);
+GRT(NX_YS234A,0.5)OTE(YS234A);
+GRT(NX_YS234B,0.5)OTE(YS234B);
+GRT(NX_YS242A,0.5)OTE(YS242A);
+GRT(NX_YS242B,0.5)OTE(YS242B);
+
+=== R10_G3_Marcha_Fallas ===
+XIC(S:FS)OTL(X31)OTU(X30)OTU(Marcha);
+XIC(HMI_Start)XIO(FallaActiva)OTL(Marcha);
+XIC(HMI_Start)OTU(HMI_Start);
+[XIC(HMI_Stop) ,XIC(FallaActiva) ]OTU(Marcha);
+XIC(HMI_Stop)OTU(HMI_Stop);
+GRT(TT226,Receta.TMax)OTL(Falla_TT);
+XIC(T_RobotTO.DN)OTL(Falla_Robot);
+XIC(HMI_Ack)LEQ(TT226,Receta.TMax)OTU(Falla_TT);
+XIC(HMI_Ack)OTU(Falla_Robot)OTU(Alm_Discrepancia)OTU(HMI_Ack);
+[XIC(Falla_TT) ,XIC(Falla_Robot) ]OTE(FallaActiva);
+GEQ(N_RechSeg,3)OTE(Alm_Rechazos);
+LES(LT226,10.0)OTE(Alm_LTBaja);
+XIC(X30)XIO(Marcha)OTU(X30)OTL(X31);
+XIC(X31)XIC(Marcha)OTU(X31)OTL(X30);
+XIC(Marcha)XIC(LoteListo)GRT(LT226,20.0)LES(TT226,Receta.TMax)OTE(C0);
+
+=== R20_G1_Transiciones ===
+[XIC(S:FS) ,XIC(HMI_Reset) XIO(Marcha) ]CLR(G1)OTL(G1.0)OTU(XY232B)CLR(N_Caja)OTU(CajaSalio)OTU(HMI_Reset);
+XIC(G1.0)XIC(C0)XIC(YS242B)XIO(X31)OTU(G1.0)OTL(G1.1);
+XIC(G1.0)XIC(C0)XIO(YS242B)XIO(X31)OTU(G1.0)OTL(G1.10);
+XIC(G1.1)XIC(YS232)XIO(X31)OTU(G1.1)OTL(G1.2);
+XIC(G1.2)XIC(T_Llenado.DN)XIO(X31)OTU(G1.2)OTL(G1.3);
+XIC(G1.3)XIC(ZSC232)XIO(X31)OTU(G1.3)OTL(G1.4);
+XIC(G1.4)XIC(YS234A)XIO(X31)OTU(G1.4)OTL(G1.5);
+XIC(G1.5)XIC(T_Pesaje.DN)XIO(PesoOK)XIO(X31)OTU(G1.5)OTL(G1.6);
+XIC(G1.5)XIC(T_Pesaje.DN)XIC(PesoOK)XIO(X31)OTU(G1.5)OTL(G1.7);
+XIC(G1.6)XIC(YS234B)XIO(X31)OTU(G1.6)OTL(G1.1);
+XIC(G1.7)XIC(YS242A)XIO(X31)OTU(G1.7)OTL(G1.8);
+XIC(G1.8)XIC(RB_PickOk)XIO(X31)OTU(G1.8)OTL(G1.9);
+XIC(G1.9)XIO(RB_PickOk)LES(N_Caja,Receta.VasosCaja)XIO(X31)OTU(G1.9)OTL(G1.1);
+XIC(G1.9)XIO(RB_PickOk)GEQ(N_Caja,Receta.VasosCaja)XIO(X31)OTU(G1.9)OTL(G1.10);
+XIC(G1.10)XIO(YS242B)OTL(CajaSalio);
+XIC(G1.10)XIC(CajaSalio)XIC(YS242B)GEQ(N_Lote,Receta.VasosLote)XIO(X31)OTU(CajaSalio)OTU(G1.10)OTL(G1.11);
+XIC(G1.10)XIC(CajaSalio)XIC(YS242B)LES(N_Lote,Receta.VasosLote)XIO(X31)OTU(CajaSalio)OTU(G1.10)OTL(G1.1);
+XIC(G1.11)XIC(HMI_LoteAck)OTU(HMI_LoteAck)OTU(LoteListo)OTU(G1.11)OTL(G1.0);
+
+=== R21_G1_Acciones ===
+XIC(G1.1)OTL(XY232B);
+XIC(G1.4)OTU(XY232B);
+XIC(G1.1)OTE(XY232A);
+[XIC(G1.1) ,XIC(G1.4) ,XIC(G1.7) ]XIO(X31)OTE(M232);
+XIC(G1.2)XIO(X31)OTE(XV232);
+MOV(Receta.TLlenado_ms,T_Llenado.PRE);
+XIC(G1.2)XIO(X31)RTO(T_Llenado,2000,0);
+XIC(G1.3)RES(T_Llenado);
+XIC(G1.3)OTE(XY232C);
+XIC(G1.5)TON(T_Pesaje,500,0);
+XIC(G1.5)GEQ(WT234,Receta.PesoMin)LEQ(WT234,Receta.PesoMax)OTE(PesoOK);
+XIC(G1.6)OTE(XY234);
+XIC(G1.6)ONS(Ons_E6)ADD(N_Rech,1,N_Rech)ADD(N_RechSeg,1,N_RechSeg)OTU(HMI_FallaPeso);
+XIC(G1.7)ONS(Ons_E7)CLR(N_RechSeg);
+XIC(G1.8)OTE(RB_SolPick);
+XIC(G1.8)XIO(X31)TON(T_RobotTO,10000,0);
+XIC(G1.9)OTE(XY242A);
+XIC(G1.9)ONS(Ons_E9)ADD(N_Caja,1,N_Caja)ADD(N_Lote,1,N_Lote)ADD(N_Buenos,1,N_Buenos);
+XIC(G1.10)XIO(X31)OTE(M242);
+XIC(G1.10)OTE(XY242B);
+XIC(G1.10)ONS(Ons_E10)CLR(N_Caja);
+XIC(G1.11)OTE(LoteCerrado);
+
+=== R30_G2_Nivel ===
+XIC(S:FS)OTL(X20)OTU(X21);
+XIC(X20)LES(LT226,25.0)OTU(X20)OTL(X21);
+XIC(X21)GRT(LT226,85.0)OTU(X21)OTL(X20);
+XIC(X21)OTE(LV226);
+
+=== R40_Recetas_Lote_Simulacion ===
+XIC(HMI_CargarLote)XIC(G1.0)XIO(LoteListo)LIM(1,HMI_Receta,2)[EQU(HMI_Receta,1) COP(Recetas[0],Receta,1) ,EQU(HMI_Receta,2) COP(Recetas[1],Receta,1) ]CLR(N_Lote)CLR(N_Buenos)CLR(N_Rech)ADD(Lote_Num,1,Lote_Num)OTL(LoteListo);
+XIC(HMI_CargarLote)OTU(HMI_CargarLote);
+MOV(Receta.PesoNom,SIM_WNOM);
+[XIC(HMI_FallaPeso) MOV(-20.0,SIM_WERR) ,XIO(HMI_FallaPeso) MOV(0.0,SIM_WERR) ];
+[XIC(HMI_FallaTT) ADD(Receta.TNormal,5.0,SIM_TT) ,XIO(HMI_FallaTT) MOV(Receta.TNormal,SIM_TT) ];
+
+=== R60_Robot ===
+XIC(Marcha)OTE(RB_Marcha);
+MOV(Receta.Codigo,RB_Receta);
+XIC(G1.9)ONS(Ons_Disc)[XIC(RB_CajaLlena) LES(N_Caja,Receta.VasosCaja) ,XIO(RB_CajaLlena) GEQ(N_Caja,Receta.VasosCaja) ]OTL(Alm_Discrepancia);
+XIC(SimRobot)XIC(G1.8)TON(T_SimRobot,1500,0);
+XIC(SimRobot)XIC(G1.8)ADD(N_Caja,1,SimN);
+XIC(SimRobot)XIC(T_SimRobot.DN)XIO(RB_PickOk)GEQ(SimN,Receta.VasosCaja)OTL(RB_CajaLlena);
+XIC(SimRobot)XIC(T_SimRobot.DN)OTL(RB_PickOk);
+XIC(SimRobot)XIC(G1.9)TON(T_SimRobot2,1000,0);
+XIC(SimRobot)XIC(T_SimRobot2.DN)OTU(RB_PickOk)OTU(RB_CajaLlena);
+
+=== R99_Salidas_NX ===
+[XIC(M232) MOV(1.0,NX_M232) ,XIO(M232) MOV(0.0,NX_M232) ];
+[XIC(M242) MOV(1.0,NX_M242) ,XIO(M242) MOV(0.0,NX_M242) ];
+[XIC(XY232A) MOV(1.0,NX_XY232A) ,XIO(XY232A) MOV(0.0,NX_XY232A) ];
+[XIC(XY232B) MOV(1.0,NX_XY232B) ,XIO(XY232B) MOV(0.0,NX_XY232B) ];
+[XIC(XY232C) MOV(1.0,NX_XY232C) ,XIO(XY232C) MOV(0.0,NX_XY232C) ];
+[XIC(XY234) MOV(1.0,NX_XY234) ,XIO(XY234) MOV(0.0,NX_XY234) ];
+[XIC(XY242A) MOV(1.0,NX_XY242A) ,XIO(XY242A) MOV(0.0,NX_XY242A) ];
+[XIC(XY242B) MOV(1.0,NX_XY242B) ,XIO(XY242B) MOV(0.0,NX_XY242B) ];
+[XIC(LV226) MOV(1.0,NX_LV226) ,XIO(LV226) MOV(0.0,NX_LV226) ];
+[XIC(XV232) MOV(1.0,NX_XV232) ,XIO(XV232) MOV(0.0,NX_XV232) ];
+

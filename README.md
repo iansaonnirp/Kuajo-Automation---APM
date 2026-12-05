@@ -542,6 +542,8 @@ Todo el equipo trabajó en esta entrega. Cada módulo tiene dos responsables que
 
 ## Entregables y enlaces
 
+Para abrir y probar la simulación NX–PLC en otro computador, sigue la [guía de arranque](GUIA_ARRANQUE_NX_PLC.md). La [guía de implementación V3](Guia_Implementacion_Kuajo_V3.pdf) cubre la integración de los tres portátiles.
+
 | Entregable | Archivo | Descripción |
 |:--|:--|:--|
 | **Página web** | [kuajoautomation.github.io/Kuajo-Automation---APM](https://kuajoautomation.github.io/Kuajo-Automation---APM/) | Todo el proyecto en una sola página, con las cifras del Excel |

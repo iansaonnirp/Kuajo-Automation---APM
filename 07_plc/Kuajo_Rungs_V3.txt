@@ -1,0 +1,132 @@
+=== MainRoutine ===
+JSR(R05_Seleccion_Linea,0);
+JSR(R10_G3_Marcha_Fallas,0);
+JSR(R20_G1_Transiciones,0);
+JSR(R21_G1_Acciones,0);
+JSR(R22_Salidas_Linea,0);
+JSR(R30_G2_Nivel,0);
+JSR(R40_Recetas_Lote_Simulacion,0);
+JSR(R60_Robot,0);
+JSR(R70_Paletizado,0);
+
+=== R05_Seleccion_Linea ===
+EQU(Receta.Codigo,3)OTE(LineaBot);
+[XIO(LineaBot) XIC(YS232) ,XIC(LineaBot) XIC(YS233) ]OTE(S_Llenado);
+[XIO(LineaBot) XIC(ZSC232) ,XIC(LineaBot) XIC(T_Tapado.DN) ]OTE(S_Sellado);
+[XIO(LineaBot) XIC(YS234A) ,XIC(LineaBot) XIC(YS234C) ]OTE(S_Bascula);
+[XIO(LineaBot) XIC(YS234B) ,XIC(LineaBot) XIC(YS234D) ]OTE(S_Rechazo);
+[XIO(LineaBot) XIC(YS242A) ,XIC(LineaBot) XIC(YS242C) ]OTE(S_Pick);
+[XIO(LineaBot) MOV(WT234,W_Medido) ,XIC(LineaBot) XIC(YS234C) ADD(SIM_WNOM,SIM_WERR,W_Medido) ,XIC(LineaBot) XIO(YS234C) MOV(0.0,W_Medido) ];
+
+=== R10_G3_Marcha_Fallas ===
+XIC(S:FS)OTL(X31)OTU(X30)OTU(Marcha);
+XIC(HMI_Start)XIO(FallaActiva)OTL(Marcha);
+XIC(HMI_Start)OTU(HMI_Start);
+[XIC(HMI_Stop) ,XIC(FallaActiva) ]OTU(Marcha);
+XIC(HMI_Stop)OTU(HMI_Stop);
+GRT(TT226,Receta.TMax)OTL(Falla_TT);
+XIC(T_RobotTO.DN)OTL(Falla_Robot);
+XIC(HMI_Ack)LEQ(TT226,Receta.TMax)OTU(Falla_TT);
+XIC(HMI_Ack)OTU(Falla_Robot)OTU(Alm_Discrepancia)OTU(HMI_Ack);
+[XIC(Falla_TT) ,XIC(Falla_Robot) ]OTE(FallaActiva);
+GEQ(N_RechSeg,3)OTE(Alm_Rechazos);
+XIO(LineaBot)LES(LT226,10.0)OTE(Alm_LTBaja);
+XIC(X30)XIO(Marcha)OTU(X30)OTL(X31);
+XIC(X31)XIC(Marcha)OTU(X31)OTL(X30);
+XIC(Marcha)XIC(LoteListo)[XIC(LineaBot) ,GRT(LT226,20.0) ]LES(TT226,Receta.TMax)OTE(C0);
+
+=== R20_G1_Transiciones ===
+[XIC(S:FS) ,XIC(HMI_Reset) XIO(Marcha) ]CLR(G1)OTL(G1.0)OTU(K_Tope)CLR(N_Caja)OTU(CajaSalio)OTU(HMI_Reset);
+XIC(G1.0)XIC(C0)XIC(YS242B)XIO(X31)OTU(G1.0)OTL(G1.1);
+XIC(G1.0)XIC(C0)XIO(YS242B)XIO(X31)OTU(G1.0)OTL(G1.10);
+XIC(G1.1)XIC(S_Llenado)XIO(X31)OTU(G1.1)OTL(G1.2);
+XIC(G1.2)XIC(T_Llenado.DN)XIO(X31)OTU(G1.2)OTL(G1.3);
+XIC(G1.3)XIC(S_Sellado)XIO(X31)OTU(G1.3)OTL(G1.4);
+XIC(G1.4)XIC(S_Bascula)XIO(X31)OTU(G1.4)OTL(G1.5);
+XIC(G1.5)XIC(T_Pesaje.DN)XIO(PesoOK)XIO(X31)OTU(G1.5)OTL(G1.6);
+XIC(G1.5)XIC(T_Pesaje.DN)XIC(PesoOK)XIO(X31)OTU(G1.5)OTL(G1.7);
+XIC(G1.6)XIC(S_Rechazo)XIO(X31)OTU(G1.6)OTL(G1.1);
+XIC(G1.7)XIC(S_Pick)XIO(X31)OTU(G1.7)OTL(G1.8);
+XIC(G1.8)XIC(RB_PickOk)XIO(X31)OTU(G1.8)OTL(G1.9);
+XIC(G1.9)XIO(RB_PickOk)LES(N_Caja,Receta.VasosCaja)XIO(X31)OTU(G1.9)OTL(G1.1);
+XIC(G1.9)XIO(RB_PickOk)GEQ(N_Caja,Receta.VasosCaja)XIO(X31)OTU(G1.9)OTL(G1.10);
+XIC(G1.10)XIO(YS242B)OTL(CajaSalio);
+XIC(G1.10)XIC(CajaSalio)XIC(YS242B)GEQ(N_Lote,Receta.VasosLote)XIO(X31)OTU(CajaSalio)OTU(G1.10)OTL(G1.11);
+XIC(G1.10)XIC(CajaSalio)XIC(YS242B)LES(N_Lote,Receta.VasosLote)XIO(X31)OTU(CajaSalio)OTU(G1.10)OTL(G1.1);
+XIC(G1.11)XIC(HMI_LoteAck)OTU(HMI_LoteAck)OTU(LoteListo)OTU(G1.11)OTL(G1.0);
+
+=== R21_G1_Acciones ===
+XIC(G1.1)OTL(K_Tope);
+XIC(G1.4)OTU(K_Tope);
+XIC(G1.1)OTE(K_Fuente);
+[XIC(G1.1) ,XIC(G1.4) ,XIC(G1.7) ]XIO(X31)OTE(K_Banda);
+XIC(G1.2)XIO(X31)OTE(K_Valvula);
+MOV(Receta.TLlenado_ms,T_Llenado.PRE);
+XIC(G1.2)XIO(X31)RTO(T_Llenado,2000,0);
+XIC(G1.3)RES(T_Llenado);
+XIC(G1.3)OTE(K_Sello);
+XIC(G1.5)TON(T_Pesaje,500,0);
+XIC(G1.5)GEQ(W_Medido,Receta.PesoMin)LEQ(W_Medido,Receta.PesoMax)OTE(PesoOK);
+XIC(G1.6)OTE(K_Expulsor);
+XIC(G1.6)ONS(Ons_E6)ADD(N_Rech,1,N_Rech)ADD(N_RechSeg,1,N_RechSeg)OTU(HMI_FallaPeso);
+XIC(G1.7)ONS(Ons_E7)CLR(N_RechSeg);
+XIC(G1.8)OTE(RB_SolPick);
+XIC(G1.8)XIO(X31)TON(T_RobotTO,10000,0);
+XIC(G1.9)OTE(K_Pick);
+XIC(G1.9)ONS(Ons_E9)ADD(N_Caja,1,N_Caja)ADD(N_Lote,1,N_Lote)ADD(N_Buenos,1,N_Buenos);
+XIC(G1.10)XIO(X31)OTE(M242);
+XIC(G1.10)OTE(XY242B);
+XIC(G1.10)ONS(Ons_E10)CLR(N_Caja);
+XIC(G1.11)OTE(LoteCerrado);
+
+=== R22_Salidas_Linea ===
+XIO(LineaBot)XIC(K_Tope)OTE(XY232B);
+XIC(LineaBot)XIC(K_Tope)OTE(XY233B);
+XIO(LineaBot)XIC(K_Fuente)OTE(XY232A);
+XIC(LineaBot)XIC(K_Fuente)OTE(XY233A);
+XIO(LineaBot)XIC(K_Banda)OTE(M232);
+XIC(LineaBot)XIC(K_Banda)OTE(M233);
+XIO(LineaBot)XIC(K_Valvula)OTE(XV232);
+XIO(LineaBot)XIC(K_Sello)OTE(XY232C);
+XIC(LineaBot)XIC(K_Sello)TON(T_Tapado,1000,0);
+XIO(LineaBot)XIC(K_Expulsor)OTE(XY234);
+XIC(LineaBot)XIC(K_Expulsor)OTE(XY234B);
+XIO(LineaBot)XIC(K_Pick)OTE(XY242A);
+XIC(LineaBot)XIC(K_Pick)OTE(XY242C);
+
+=== R30_G2_Nivel ===
+XIC(S:FS)OTL(X20)OTU(X21);
+XIC(X20)LES(LT226,25.0)OTU(X20)OTL(X21);
+XIC(X21)GRT(LT226,85.0)OTU(X21)OTL(X20);
+XIC(X21)OTE(LV226);
+
+=== R40_Recetas_Lote_Simulacion ===
+XIC(HMI_CargarLote)XIC(G1.0)XIO(LoteListo)LIM(1,HMI_Receta,3)[EQU(HMI_Receta,1) COP(Recetas[0],Receta,1) ,EQU(HMI_Receta,2) COP(Recetas[1],Receta,1) ,EQU(HMI_Receta,3) COP(Recetas[2],Receta,1) ]CLR(N_Lote)CLR(N_Buenos)CLR(N_Rech)ADD(Lote_Num,1,Lote_Num)OTL(LoteListo);
+XIC(HMI_CargarLote)OTU(HMI_CargarLote);
+MOV(Receta.PesoNom,SIM_WNOM);
+[XIC(HMI_FallaPeso) MOV(-20.0,SIM_WERR) ,XIO(HMI_FallaPeso) MOV(0.0,SIM_WERR) ];
+[XIC(HMI_FallaTT) ADD(Receta.TNormal,5.0,SIM_TT) ,XIO(HMI_FallaTT) MOV(Receta.TNormal,SIM_TT) ];
+XIC(Ensayo.0)ONS(Ensayo.1)CLR(Ensayo_N)OTL(HMI_Start);
+XIC(Ensayo.0)XIC(G1.11)ONS(Ensayo.2)ADD(Ensayo_N,1,Ensayo_N)OTL(HMI_LoteAck);
+XIC(Ensayo.0)XIC(G1.0)XIO(LoteListo)LES(Ensayo_N,2)MOV(1,HMI_Receta)OTL(HMI_CargarLote);
+XIC(Ensayo.0)XIC(G1.0)XIO(LoteListo)GEQ(Ensayo_N,2)LES(Ensayo_N,4)MOV(3,HMI_Receta)OTL(HMI_CargarLote);
+XIC(Ensayo.0)GEQ(Ensayo_N,4)OTU(Ensayo.0);
+
+=== R60_Robot ===
+XIC(Marcha)OTE(RB_Marcha);
+MOV(Receta.Codigo,RB_Receta);
+XIC(G1.9)ONS(Ons_Disc)[XIC(RB_CajaLlena) LES(N_Caja,Receta.VasosCaja) ,XIO(RB_CajaLlena) GEQ(N_Caja,Receta.VasosCaja) ]OTL(Alm_Discrepancia);
+XIC(SimRobot)XIC(G1.8)TON(T_SimRobot,1500,0);
+XIC(SimRobot)XIC(G1.8)ADD(N_Caja,1,SimN);
+XIC(SimRobot)XIC(T_SimRobot.DN)XIO(RB_PickOk)GEQ(SimN,Receta.VasosCaja)OTL(RB_CajaLlena);
+XIC(SimRobot)XIC(T_SimRobot.DN)OTL(RB_PickOk);
+XIC(SimRobot)XIC(G1.9)TON(T_SimRobot2,1000,0);
+XIC(SimRobot)XIC(T_SimRobot2.DN)OTU(RB_PickOk)OTU(RB_CajaLlena);
+
+=== R70_Paletizado ===
+XIC(Marcha)OTE(M241);
+XIC(YS241)TON(T_Palet,1500,0);
+XIC(T_Palet.DN)OTE(XY241);
+XIC(T_Palet.DN)ONS(Ons_Palet)ADD(N_CajasPallet,1,N_CajasPallet)ADD(N_CajasTotal,1,N_CajasTotal);
+GEQ(N_CajasPallet,CajasPorPallet)ONS(Ons_Pallet)ADD(N_Pallets,1,N_Pallets)CLR(N_CajasPallet);
+

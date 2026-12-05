@@ -1,0 +1,13 @@
+RESPALDO ANTES DE AGREGAR AGUAS ARRIBA - 2026-12-05 09:10 (Bogota)
+Estado respaldado: linea funcionando NX <-> Logix Emulate por OPC DA (22 senales mapeadas),
+lote Y1 completo en automatico (12 vasos, 2 cajas).
+
+06_gemelo_nx\  todas las .prt del ensamble (KUAJO_L1_MCD.prt es el MCD con fisica, senales y mapeo)
+06_gemelo_nx\journals\  journals vigentes (A fisica, B senales Int, C, D, D0, diag)
+07_plc\  KUAJO_L1_V2.ACD = version buena (sin JSR a R01_Entradas_NX, editada en linea 08:24)
+         KUAJO_L1_V2.L5X = exportacion anterior (todavia llama a R01_Entradas_NX)
+
+COMO RESTAURAR
+1. Cerrar NX y Logix Designer.
+2. Copiar los archivos de 06_gemelo_nx\ y 07_plc\ de esta carpeta sobre las carpetas originales.
+3. Abrir KUAJO_L1_MCD.prt en NX y KUAJO_L1_V2.ACD en Logix; descargar al Emulate si hace falta (ranura 2).

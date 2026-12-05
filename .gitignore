@@ -12,6 +12,9 @@ web/src/assets/figuras/
 .DS_Store
 Thumbs.db
 desktop.ini
+07_plc/*.Sem
+07_plc/*.Wrk
+07_plc/*.ACD.Recovery
 
 # --- Herramientas locales ---
 .claude/

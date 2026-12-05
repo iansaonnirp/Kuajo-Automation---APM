@@ -1,0 +1,1013 @@
+### NXOpen.Mechatronics.CollisionBodyBuilder : CollisionShapeBuilder
+  P Category : Int32 [rw]
+  P CollisionFactor : Double [rw]
+  P CollisionMaterial : CollisionMaterial [rw]
+  P CollisionProperties : ShapePropertyTypes [rw]
+  P CollisionShape : CollisionShapeTypes [rw]
+  P Geometry : SelectNXObjectList
+  P HighlightOnCollision : Boolean [rw]
+  P Name : String [rw]
+  P Offset : Expression
+  P PauseOnceCollide : Boolean [rw]
+  P StickCollision : Boolean [rw]
+  P Thickness : Boolean [rw]
+  M Void SetGeometry(NXObject[] geometries)
+  M Void CalculateConvex()
+  M Void CalculateMesh()
+  M Void CalculateMultiConvex()
+  M Void CalculateHole()
+  M Void CalculateUserDefinedConvex()
+  M Void ExecuteCollisionSection()
+  M SectionAnalysisExObject GetCsao()
+  M Void SetCsao(SectionAnalysisExObject csaoTag)
+  M NXObject GetFacetFromSolid(NXObject solidTag)
+  M Void DeleteTempFacetsAndHideCsao()
+### NXOpen.Mechatronics.CollisionBodyCollection : TaggedObjectCollection
+  P Tag : Tag
+  M CollisionBody[] ToArray()
+  M CollisionBodyBuilder CreateCollisionBodyBuilder(CollisionBody collideBody)
+  M CollisionBody FindObject(String name)
+### NXOpen.Mechatronics.CollisionSensorBuilder : CollisionShapeBuilder
+  P Category : Int32 [rw]
+  P CollisionFactor : Double [rw]
+  P CollisionShape : CollisionShapeTypes [rw]
+  P DetectionType : DetectionTypes [rw]
+  P Geometry : SelectNXObjectList
+  P HighlightOnCollision : Boolean [rw]
+  P Name : String [rw]
+  P SensorType : SensorTypes [rw]
+  P ShapeProperties : ShapePropertiesOption [rw]
+  P ShowName : Boolean [rw]
+  M Void SetGeometry(NXObject[] geometries)
+  M Void CalculateMesh()
+  M Void CalculateConvex()
+  M Void CalculateMultiConvex()
+### NXOpen.Mechatronics.CollisionSensorCollection : TaggedObjectCollection
+  P Tag : Tag
+  M CollisionSensor[] ToArray()
+  M CollisionSensorBuilder CreateCollisionSensorBuilder(CollisionSensor triggerBody)
+  M CollisionSensor FindObject(String name)
+### NXOpen.Mechatronics.DisplayChangerBuilder : Builder
+  P ChangeColor : Boolean [rw]
+  P ChangeTranslucency : Boolean [rw]
+  P ChangeVisibility : Boolean [rw]
+  P CollisionSensor : SelectNXObject
+  P Color : Int32 [rw]
+  P ExecuteMode : ExecuteModes [rw]
+  P InitVisibility : Boolean [rw]
+  P Name : String [rw]
+  P ObjectList : SelectNXObjectList
+  P Translucency : Int32 [rw]
+  M Void SetObjectList(NXObject[] objectTags)
+### NXOpen.Mechatronics.DisplayChangerCollection : TaggedObjectCollection
+  P Tag : Tag
+  M DisplayChanger[] ToArray()
+  M DisplayChangerBuilder CreateDisplayChangerBuilder(DisplayChanger objectSrc)
+  M DisplayChanger FindObject(String name)
+### NXOpen.Mechatronics.ExternalSignalConfigurationBuilder : Builder
+  P EtherNetIPClient : EtherNetIPClientBuilder
+  P FMUClient : FMUClientBuilder
+  P MatlabClient : MATLABClientBuilder
+  P OPCDAClient : OPCClientBuilder
+  P OPCUAClient : OPCUAClientBuilder
+  P PlcSimAdvClient : PlcSimAdvClientBuilder
+  P ProfinetClient : ProfinetClientBuilder
+  P ShmClient : SHMSignalClientBuilder
+  P SinumerikClient : SinumerikClientBuilder
+  P TcpClient : TCPClientBuilder
+  P UdpClient : UDPSignalClientBuilder
+### NXOpen.Mechatronics.ExternalSignalConfigurationCollection : TaggedObjectCollection
+  P Tag : Tag
+  M ExternalSignalConfigurationObject[] ToArray()
+  M ExternalSignalConfigurationBuilder CreateExternalSignalConfigurationBuilder(ExternalSignalConfigurationObject externalSignalConfigurationObject)
+  M ExternalSignalConfigurationObject FindObject(String name)
+### NXOpen.Mechatronics.FixedJointBuilder : PhysicsJointBuilder
+  P FeedbackPoint : Point [rw]
+### NXOpen.Mechatronics.FixedJointCollection : TaggedObjectCollection
+  P Tag : Tag
+  M FixedJoint[] ToArray()
+  M FixedJointBuilder CreateFixedJointBuilder(FixedJoint slide)
+  M FixedJoint FindObject(String name)
+### NXOpen.Mechatronics.LimitSwitchBuilder : PhysicsConstraintBuilder
+  P EnableLowerLimit : Boolean [rw]
+  P EnableUpperLimit : Boolean [rw]
+  P LowerLimit : Expression
+  P PersistentTag : Int32 [rw]
+  P SelectedPhysicsObject : SelectNXObject
+  P UpperLimit : Expression
+### NXOpen.Mechatronics.LimitSwitchCollection : TaggedObjectCollection
+  P Tag : Tag
+  M LimitSwitch[] ToArray()
+  M LimitSwitchBuilder CreateLimitSwitchBuilder(LimitSwitch limitSwitch)
+  M LimitSwitch FindObject(String name)
+### NXOpen.Mechatronics.ObjectSinkBuilder : Builder
+  P CollisionSensor : SelectCollisionSensorList
+  P DeleteSource : DeleteSourceType [rw]
+  P Name : String [rw]
+  P SignalDeleteSource : SignalSinkSourceType [rw]
+  P SignalObject : SelectSignalList
+  P SinkBond : Boolean [rw]
+  P Source : SelectNXObjectList
+  P TriggerOption : TriggerOptions [rw]
+  M Void SetCollisionSensor(CollisionSensor[] objects)
+  M Void SetSignalobject(Signal[] objects)
+  M Void SetSource(NXObject[] objects)
+### NXOpen.Mechatronics.ObjectSinkCollection : TaggedObjectCollection
+  P Tag : Tag
+  M ObjectSink[] ToArray()
+  M ObjectSinkBuilder CreateObjectSinkBuilder(ObjectSink objectSrc)
+  M ObjectSink FindObject(String name)
+### NXOpen.Mechatronics.ObjectSourceBuilder : Builder
+  P CopyEventTrigger : CopyEventTriggerOption [rw]
+  P Name : String [rw]
+  P ObjectToCopy : SelectNXObjectList
+  P StartOffset : Expression
+  P TimeInterval : Expression
+  M Void SetObjectsToCopy(NXObject[] objects)
+### NXOpen.Mechatronics.ObjectSourceCollection : TaggedObjectCollection
+  P Tag : Tag
+  M ObjectSource[] ToArray()
+  M ObjectSourceBuilder CreateObjectSourceBuilder(ObjectSource objectSrc)
+  M ObjectSource FindObject(String name)
+### NXOpen.Mechatronics.PhysicsManager : NXRemotableObject
+  P Tag : Tag
+  P RigidBodies : RigidBodyCollection
+  P CollisionBodies : CollisionBodyCollection
+  P MotionProfiles : MotionProfileCollection
+  P RuntimeBehaviors : RuntimeBehaviorCollection
+  P RuntimeNCs : RuntimeNCCollection
+  P CollisionMaterials : CollisionMaterialCollection
+  P TransportSurfaces : TransportSurfaceCollection
+  P HingeJoints : HingeJointCollection
+  P SpeedControls : SpeedControlCollection
+  P PositionControls : PositionControlCollection
+  P ForceTorqueControls : ForceTorqueControlCollection
+  P SlidingJoints : SlidingJointCollection
+  P CollisionSensors : CollisionSensorCollection
+  P CylindricalJoints : CylindricalJointCollection
+  P ScrewJoints : ScrewJointCollection
+  P PlanarJoints : PlanarJointCollection
+  P RackPinions : RackPinionCollection
+  P FixedJoints : FixedJointCollection
+  P BallJoints : BallJointCollection
+  P AngularSpringJoints : AngularSpringJointCollection
+  P LinearSpringJoints : LinearSpringJointCollection
+  P Gears : GearCollection
+  P ThreeJointCouplers : ThreeJointCouplerCollection
+  P Cams : CamCollection
+  P AngularLimitJoints : AngularLimitJointCollection
+  P LinearLimitJoints : LinearLimitJointCollection
+  P BreakingConstraints : BreakingConstraintCollection
+  P PreventCollisions : PreventCollisionCollection
+  P ChangeMaterials : ChangeMaterialCollection
+  P VirtualAxis : VirtualAxisCollection
+  P ObjectSources : ObjectSourceCollection
+  P ObjectSinks : ObjectSinkCollection
+  P GraphControls : GraphControlCollection
+  P SIZERinMCD : SIZERCollection
+  P Measures : MeasureCollection
+  P Kanbans : KanbanCollection
+  P AnimatedCameras : AnimatedCameraCollection
+  P VisionCameras : VisionCameraCollection
+  P ExternalConnections : ExternalConnectionCollection
+  P RuntimeFormulas : RuntimeFormulaCollection
+  P SignalAdapters : SignalAdapterCollection
+  P AdapterSignals : AdapterSignalCollection
+  P AdapterFormulas : AdapterFormulaCollection
+  P Signals : SignalCollection
+  P ExpressionBlocks : ExpressionBlockCollection
+  P ExpressionBlockFormulas : ExpressionBlockFormulaCollection
+  P SignalConnections : SignalConnectionCollection
+  P SHMSignalConnections : SHMSignalConnectionCollection
+  P MATLABSignalConnections : MATLABSignalConnectionCollection
+  P SignalMappingConnections : SignalMappingConnectionCollection
+  P PointOnCurveJoints : PointOnCurveJointCollection
+  P CurveOnCurveJoints : CurveOnCurveJointCollection
+  P PhysicsPreference : PhysicsPreferenceCollection
+  P PMNavFolderObject : PMNavFolderObjectCollection
+  P PMNavFolderLocator : PMNavFolderLocatorCollection
+  P CamProfiles : CamProfileCollection
+  P ObjectTransformer : ObjectTransformerCollection
+  P SpringDampers : SpringDamperCollection
+  P TagForms : TagFormCollection
+  P TagTables : TagTableCollection
+  P ReadWriteDevices : ReadWriteDeviceCollection
+  P DisplayChanger : DisplayChangerCollection
+  P Grippers : GripperCollection
+  P PathConstraintJoints : PathConstraintJointCollection
+  P SymbolTables : SymbolTableCollection
+  P DistanceSensors : DistanceSensorCollection
+  P LaserScanners : LaserScannerCollection
+  P LightCurtains : LightCurtainCollection
+  P PositionSensors : PositionSensorCollection
+  P VelocitySensors : VelocitySensorCollection
+  P GenericSensors : GenericSensorCollection
+  P LimitSwitchs : LimitSwitchCollection
+  P Relays : RelayCollection
+  P Inclinometers : InclinometerCollection
+  P Accelerometers : AccelerometerCollection
+  P PneumaticCylinders : PneumaticCylinderCollection
+  P PneumaticValves : PneumaticValveCollection
+  P HydraulicCylinders : HydraulicCylinderCollection
+  P HydraulicValves : HydraulicValveCollection
+  P TransmitterEntry : TransmitterEntryCollection
+  P TransmitterExit : TransmitterExitCollection
+  P AlignBodies : AlignBodyCollection
+  P DynamicObjectTables : DynamicObjectTableCollection
+  P Tracers : TracerCollection
+  P Observers : ObserverCollection
+  P ExternalSignalConfigurations : ExternalSignalConfigurationCollection
+  P MCDSignalServerConfigurations : MCDSignalServerConfigurationCollection
+  P InverseKinematicsConfigurations : InverseKinematicsCollection
+  P BondZones : BondZoneCollection
+  P DynamicMaterials : DynamicMaterialCollection
+  P DynamicMaterialCutters : DynamicMaterialCutterCollection
+  P JointJoggers : JointJoggerCollection
+  P PulleyBelts : PulleyBeltCollection
+  P RuntimeButtons : RuntimeButtonCollection
+  P PointOnCurveKinematicsChains : PointOnCurveKinematicsChainCollection
+  P BulletBelts : BulletBeltCollection
+  P BulletFlexibleMaterials : BulletFlexibleMaterialCollection
+  P Rollers : RollerCollection
+  P FlexibleBodyPressors : FlexibleBodyPressorCollection
+  P FlexibleBodyCutters : FlexibleBodyCutterCollection
+  P BulletCables : BulletCableCollection
+  P FlexibleMaterials : FlexibleMaterialCollection
+  P FlexibleCables : FlexibleCableCollection
+  P WebNodes : WebNodeCollection
+  P Webs : WebCollection
+  P MultipleLayerWebs : MultipleLayerWebsCollection
+  P WebCutters : WebCutterCollection
+  P TapeZones : TapeZoneCollection
+  P WebSensors : WebSensorCollection
+  P Flickers : FlickerCollection
+  P InstanceOperators : InstanceOperatorCollection
+  M ConstraintConversionBuilder CreateConstraintConversionBuilder()
+  M Void SetObjectComment(NXObject physicsObject, String comment)
+  M Void SetSignalExternalSignalName(NXObject signal, String externalSignalName)
+  M Void SetCollisionCategory(NXObject physicsObject, Int32 category)
+  M Void SetAlignmentCategory(NXObject physicsObject, Int32 category)
+  M Void SetPort(NXObject physicsObject, Int32 port)
+  M Void GetRigidBodyRelatedJoints(NXObject rigidBody, NXObject[]& relatedJoints)
+  M FrameBuilder CreateFrameBuilder()
+  M ExportTraceBuilder CreateExportTraceBuilder(Tracer tracer)
+  M Void UpdateObjectOverridden(NXObject physicsObject)
+  M Void SendUpdateObjectEvent(NXObject physicsObject)
+  M Void ApplyRigidBodyColor(Boolean bShow)
+  M FacetedBody CreateEnvelope(NXObject physicsObject, NXObject geomerty, NXObject record, Double tolerance, Int32 translucency)
+  M Void CreateEnvelopes(NXObject[] physicsObject, NXObject[] geomerty, Int32[] physicsToGeometry, NXObject record, Double tolerance, Int32 translucency, FacetedBody[]& envelopeList)
+  M FacetedBody CreateSingleEnvelope(NXObject geometry, Matrix4x4[] transformMatrixList, NXObject destinationPart, Double tolerance, Int32 translucency, Int32 color)
+  M FacetedBody CreateSingleEnvelope2(NXObject geometry, Matrix4x4[] transformMatrixList, NXObject destinationPart, EnvelopeAccuracyMode accuracyMode, Double tolerance, Int32 translucency, Int32 color)
+  M Void CreateInterference(FacetedBody firstEnvelope, FacetedBody secondEnvelope, InterferenceType outputType)
+  M Void ChangeMotionType(NXObject physicsObject, MotionTypes motionType)
+  M Void ShowHideRigidBodyGeometry(NXObject rigid, Boolean isShown)
+  M Void SetInverseKinematicsName(InverseKinematics inverseKinematics, String name)
+  M Void SetJointJoggerName(JointJogger jointJogger, String name)
+  M Void ShowHideWebFacetBody(NXObject web, Boolean isShown)
+  M Void SetCollisionThreshold(Double threshold)
+  M Void ExportSignalMappingConnectionsToXml(String path, SignalMappingConnection[] mappingConnections)
+  M Void ImportSignalMappingConnectionsFromXml(String path)
+  M Void ImportSignalMappingConnectionsFromXmlV2(String path, Boolean updateExisting)
+  M ECADExportBuilder CreateECADExportBuilder()
+  M ECADImportBuilder CreateECADImportBuilder()
+  M SignalMappingBuilder CreateSignalMappingBuilder()
+  M SHMConfigurationBuilder CreateSHMConfigurationBuilder()
+  M ConvertFromMTBBuilder CreateConvertFromMtbbuilder()
+  M SCOUTExportBuilder CreateSCOUTExportBuilder()
+  M SCOUTImportBuilder CreateSCOUTImportBuilder()
+  M ChangeOwnerBuilder CreateChangeOwnerBuilder()
+  M GripperFingerBuilder CreateGripperFingerBuilder()
+  M ExportSensorsActuatorsBuilder CreateExportSensorsActuatorsBuilder()
+  M SensorsActuatorsListBuilder CreateSensorsActuatorsListBuilder()
+  M VectorBuilder CreateVectorBuilder()
+  M DisplayableObject QueryAdoption(Constraint joint)
+  M ChainJointBuilder CreateChainJointBuilder()
+  M AnimationConversionBuilder CreateAnimationConversionBuilder()
+  M Void ExportPlmxmlInTeamcenter()
+  M Void ImportPlmxmlInTeamcenter()
+  M Void ExportPlmxmlInNative(String dirName, String configFileName, Boolean reportWind)
+  M Void ImportPlmxmlInNative(String fileName, Boolean reportWind)
+  M CamProfileDocumentationBuilder CreateCamProfileDocumentationBuilder()
+  M MATLABClientBuilder CreateMatlabclientBuilder()
+  M Void RemapPhysicsReferences(Component replacedPartOcc)
+  M Void LogPhysicsToDelete(NXObject physicsObject)
+  M Void SetName(NXObject physicsObject, String name)
+  M GenericSignal NewSignal()
+  M GenericTagInfo NewTagInfo()
+  M GenericServerTagInfo NewServerTagInfo()
+  M Void ExportToCsv(String path, Boolean signal, Boolean connection)
+  M Void ExportSignalsToCsv(String path, String[] names, String[] owners, IOType[] ioTypes, DataType[] dataTypes, Boolean[] bValues, Int32[] nValues, Double[] dValues, String[] connectionNames, Boolean signal, Boolean connection)
+  M Void ExportSignalsToCsvV2(String path, String[] names, String[] owners, IOType[] ioTypes, DataType[] dataTypes, Boolean[] bValues, Int32[] nValues, Double[] dValues, String[] strValues, String[] connectionNames, Boolean signal, Boolean connection)
+  M Void ExportSignalsToCsvEx(String path, GenericSignal[] signalData, Boolean bAddAdapterNameAsPath, Boolean signal, Boolean connection)
+  M Void ExportToTxt(String path)
+  M Void ExportSignalsToTxt(String path, String[] names, IOType[] ioTypes, DataType[] dataTypes, Boolean[] bValues, Int32[] nValues, Double[] dValues, String[] addresses, String[] comments)
+  M Void ExportSignalsToTxtV2(String path, String[] names, IOType[] ioTypes, ExternalSignalDataType[] dataTypes, Boolean[] bValues, Int32[] nValues, Double[] dValues, String[] addresses, String[] comments)
+  M Void ExportSignalsToTxtV3(String path, String[] names, IOType[] ioTypes, ExternalSignalDataType[] dataTypes, Boolean[] bValues, Int32[] nValues, Double[] dValues, String[] strValues, String[] addresses, String[] comments)
+  M Void ExportSignalsToTxtEx(String path, GenericSignal[] signalData, Boolean bAddAdapterNameAsPath)
+  M Void ExportSignalsToExcel(String path, String[] names, IOType[] ioTypes, DataType[] dataTypes, Boolean[] bValues, Int32[] nValues, Double[] dValues, String[] addresses, String[] comments)
+  M Void ExportSignalsToExcelV2(String path, String[] names, IOType[] ioTypes, DataType[] dataTypes, Boolean[] bValues, Int32[] nValues, Double[] dValues, String[] strValues, String[] addresses, String[] comments)
+  M Void ExportSignalsToExcelEx(String path, GenericSignal[] signalData, Boolean bAddAdapterNameAsPath)
+  M Void ExportSignalAdaptersToXml(String path, SignalAdapter[] adapters)
+  M Void ImportSignalAdaptersFromXml(String path)
+  M Void ImportSignalAdaptersFromXmlV2(String path, Boolean updateExisting)
+  M Void ExportSignalMappingConnectionsToCsv(String path, SignalMappingConnection[] mappingConnections)
+  M ReplacePhysicsBuilder CreateReplacePhysicsBuilder()
+  M OPCClientBuilder CreateOpcclientBuilder()
+### NXOpen.Mechatronics.PositionControlBuilder : PhysicsConstraintBuilder
+  P AngularPath : AngularPathOptions [rw]
+  P AxisJoint : SelectPhysicsJoint
+  P AxisType : Axis [rw]
+  P ClosedCurvePath : ClosedCurvePathOptions [rw]
+  P Destination : Expression
+  P DirectionType : SpeedPositionControlDirectiontype [rw]
+  P EnableLimitForce : Boolean [rw]
+  P ForwardForce : Expression
+  P LimitJerk : Boolean [rw]
+  P MaxAcceleration : Expression
+  P MaxDeceleration : Expression
+  P MaxJerk : Expression
+  P ParameterType : SpeedPositionControlBuilderTargetparameter [rw]
+  P ReverseForce : Expression
+  P Signal : SelectNXObject
+  P Speed : Expression
+  P UseAcceleration : Boolean [rw]
+  P UseExternalData : Boolean [rw]
+  M Void SetAxisJoint(NXObject axisJoint)
+  M Void SetSignal(NXObject signal)
+  M Void SetTarget(Expression targetExp)
+### NXOpen.Mechatronics.PositionControlCollection : TaggedObjectCollection
+  P Tag : Tag
+  M PositionControl[] ToArray()
+  M PositionControlBuilder CreatePositionControlBuilder(PositionControl positionControl)
+  M PositionControlBuilder CreateOverridePositionControlBuilder(PositionControl positionControl, Component partOcc)
+  M PositionControl FindObject(String name)
+### NXOpen.Mechatronics.PositionSensorBuilder : PhysicsConstraintBuilder
+  P AxisJoint : SelectNXObject
+  P AxisType : AxisJointType [rw]
+  P LowerOutputRange : Expression
+  P LowerTrimRange : Expression
+  P MeasureType : OutputMeasureType [rw]
+  P UpperOutputRange : Expression
+  P UpperTrimRange : Expression
+  P UseScale : Boolean [rw]
+  P UseTrim : Boolean [rw]
+### NXOpen.Mechatronics.PositionSensorCollection : TaggedObjectCollection
+  P Tag : Tag
+  M PositionSensor[] ToArray()
+  M PositionSensorBuilder CreatePositionSensorBuilder(PositionSensor positionSensor)
+  M PositionSensor FindObject(String name)
+### NXOpen.Mechatronics.RigidBodyBuilder : Builder
+  P AngularVelocityDirection : Direction [rw]
+  P AngularVelocityMagnitude : Expression
+  P Color : NXColor [rw]
+  P ColorOption : ColorOptions [rw]
+  P Geometry : SelectNXObjectList
+  P InertiaIxx : Expression
+  P InertiaIxy : Expression
+  P InertiaIxz : Expression
+  P InertiaIyy : Expression
+  P InertiaIyz : Expression
+  P InertiaIzz : Expression
+  P LinearVelocityDirection : Direction [rw]
+  P LinearVelocityMagnitude : Expression
+  P Mass : Expression
+  P MassCenterPoint : Point [rw]
+  P MassProperty : MassPropertiesOption [rw]
+  P Name : String [rw]
+  P Orientation : CoordinateSystem [rw]
+  P ShapeType : ShapeTypes [rw]
+  P TagForm : SelectTagFormObject
+  P TagTable : SelectTagTableObject
+  M Void SetGeometry(NXObject[] geometries)
+### NXOpen.Mechatronics.RigidBodyCollection : TaggedObjectCollection
+  P Tag : Tag
+  M RigidBody[] ToArray()
+  M RigidBodyBuilder CreateRigidBodyBuilder(RigidBody rigidBody)
+  M RigidBody FindObject(String name)
+### NXOpen.Mechatronics.SignalAdapterBuilder : Builder
+  P MaxSignalId : Int32 [rw]
+  P Name : String [rw]
+  M ParameterData[] GetParameterData()
+  M Void SetParameterData(ParameterData[] parameterData)
+  M SignalData[] GetSignalData()
+  M SignalDataV2[] GetSignalDataV2()
+  M Void GetSignals(GenericSignal[]& signalData)
+  M Void SetSignalData(SignalData[] signalData)
+  M Void SetSignalDataV2(SignalDataV2[] signalData)
+  M Void SetSignals(GenericSignal[] signalData)
+### NXOpen.Mechatronics.SignalAdapterCollection : TaggedObjectCollection
+  P Tag : Tag
+  M SignalAdapter[] ToArray()
+  M SignalAdapterBuilder CreateSignalAdapterBuilder(SignalAdapter object)
+  M SignalAdapter FindObject(String name)
+### NXOpen.Mechatronics.SignalBuilder : Builder
+  P Name : String [rw]
+  M Signal GetSignalData()
+  M SignalV2 GetSignalDataV2()
+  M GenericSignal GetSignal()
+  M Void SetSignalData(Signal signalData)
+  M Void SetSignalDataV2(SignalV2 signalData)
+  M Void SetSignal(GenericSignal signalData)
+### NXOpen.Mechatronics.SignalCollection : TaggedObjectCollection
+  P Tag : Tag
+  M Signal[] ToArray()
+  M SignalBuilder CreateSignalBuilder(Signal symbolTable)
+  M Signal FindObject(String name)
+### NXOpen.Mechatronics.SignalMappingBuilder : Builder
+  P ConnectionList : SignalMappingConnectionBuilderList
+  P MATLABSignalConnectionList : MATLABSignalConnectionBuilderList
+  P SHMSignalConnectionList : SHMSignalConnectionBuilderList
+  P SignalConnectionList : SignalConnectionBuilderList
+  M Void SetFolder(PMNavFolderObject tgFolder)
+### NXOpen.Mechatronics.SignalMappingConnectionBuilder : Builder
+  P Adapter : SignalAdapter [rw]
+  P ClientType : AppOption [rw]
+  P ConfigurationName : String [rw]
+  P ConfigurationPart : NXObject [rw]
+  P ConnectionName : String [rw]
+  P ExternalSignalName : String [rw]
+  P Signal : NXObject [rw]
+### NXOpen.Mechatronics.SignalMappingConnectionCollection : TaggedObjectCollection
+  P Tag : Tag
+  M SignalMappingConnection[] ToArray()
+  M SignalMappingConnection FindObject(String name)
+  M SignalMappingConnectionBuilder CreateConnectionBuilder(SignalMappingConnection connection)
+### NXOpen.Mechatronics.SlidingJointBuilder : PhysicsJointBuilder
+  P EnableLowerLimit : Boolean [rw]
+  P EnableUpperLimit : Boolean [rw]
+  P FeedbackPoint : Point [rw]
+  P LowerLimit : Expression
+  P Offset : Expression
+  P UpperLimit : Expression
+  P Vector : Direction [rw]
+### NXOpen.Mechatronics.SlidingJointCollection : TaggedObjectCollection
+  P Tag : Tag
+  M SlidingJoint[] ToArray()
+  M SlidingJointBuilder CreateSlidingJointBuilder(SlidingJoint slide)
+  M SlidingJointBuilder CreateOverrideSlidingJointBuilder(SlidingJoint sliding, Component partOcc)
+  M SlidingJoint FindObject(String name)
+### NXOpen.Mechatronics.SpeedControlBuilder : PhysicsConstraintBuilder
+  P AxisJoint : SelectPhysicsJoint
+  P AxisType : AxisJointType [rw]
+  P DirectionType : SpeedPositionControlDirectiontype [rw]
+  P EnableLimitForce : Boolean [rw]
+  P ForwardForce : Expression
+  P LimitJerk : Boolean [rw]
+  P MaxAcceleration : Expression
+  P MaxJerk : Expression
+  P ParameterType : SpeedPositionControlBuilderTargetparameter [rw]
+  P ReverseForce : Expression
+  P Signal : SelectNXObject
+  P Speed : Expression
+  P UseAcceleration : Boolean [rw]
+  M Void SetAxisJoint(NXObject axisJoint)
+  M Void SetSignal(NXObject signal)
+  M Void SetTarget(Expression targetExp)
+### NXOpen.Mechatronics.SpeedControlCollection : TaggedObjectCollection
+  P Tag : Tag
+  M SpeedControl[] ToArray()
+  M SpeedControlBuilder CreateSpeedControlBuilder(SpeedControl speedControl)
+  M SpeedControlBuilder CreateOverrideSpeedControlBuilder(SpeedControl speedControl, Component partOcc)
+  M SpeedControl FindObject(String name)
+### NXOpen.Mechatronics.TransportSurfaceBuilder : Builder
+  P AngularSpeedForCircle : Boolean [rw]
+  P AxisVector : Direction [rw]
+  P CenterPoint : Point [rw]
+  P CreateCollisionBody : Boolean [rw]
+  P Faces : SelectFaceList
+  P Material : CollisionMaterial [rw]
+  P MedianRadius : Expression
+  P MedianStartPosition : Expression
+  P MedianVelocity : Expression
+  P MotionType : MoveType [rw]
+  P Name : String [rw]
+  P ParallelInitialPosition : Expression
+  P ParallelVelocity : Expression
+  P PerpendicularInitialPosition : Expression
+  P PerpendicularVelocity : Expression
+  P TrackClosedRoller : Boolean [rw]
+  P VelocityType : VelocityKindType [rw]
+  P VelocityVector : Direction [rw]
+  M Void SetFaces(NXObject[] faces)
+  M ModeType GetMode()
+  M Void SetMode(ModeType modeType)
+  M NXObject[] GetPathCurves()
+  M Void SetPathCurves(NXObject[] curves)
+  M Void EvaluatePath(NXObject[] curves)
+  M Void SetTrackMultipleSurfaces(NXObject[] surfaces)
+  M NXObject[] GetTrackMultipleSurfaces()
+  M Void SetTrackMultipleIndex(Int32[] tracksIndex)
+  M Int32[] GetTrackMultipleIndex()
+  M Void SetRollerSurface(NXObject rollerSurface)
+  M Void SetRollerGuideline(NXObject rollerGuideline)
+  M Void UpdateRollerSurfaceAndGuideline(Point3d refPoint, Boolean flip)
+  M Void SetRollerOffsetDirectionFlag(Boolean offsetDirFlag)
+  M Void SetGuidelineInverseFlag(Boolean inverseFlag)
+### NXOpen.Mechatronics.TransportSurfaceCollection : TaggedObjectCollection
+  P Tag : Tag
+  M TransportSurface[] ToArray()
+  M TransportSurfaceBuilder CreateTransportSurfaceBuilder(TransportSurface transportSurface)
+  M TransportSurface FindObject(String name)
+### NXOpen.Mechatronics.AdapterSignal : DisplayableObject
+### NXOpen.Mechatronics.AdapterSignalBuilder : ProxyObjectBuilder
+  P AssignedFormula : AdapterFormula [rw]
+  P InputOutput : Int32 [rw]
+### NXOpen.Mechatronics.AdapterSignalCollection : TaggedObjectCollection
+  P Tag : Tag
+  M AdapterSignal[] ToArray()
+  M AdapterSignalBuilder CreateAdapterSignalBuilder(AdapterSignal object)
+  M AdapterSignal FindObject(String name)
+### NXOpen.Mechatronics.CollisionBody : DisplayableObject
+### NXOpen.Mechatronics.CollisionSensor : DisplayableObject
+### NXOpen.Mechatronics.DisplayChanger : DisplayableObject
+### NXOpen.Mechatronics.ExpressionBlockBuilder : Builder
+  P Name : String [rw]
+  P NextSlotPersistentTag : Int32 [rw]
+  M String[] GetDescription()
+  M Void SetDescription(String[] descLines)
+  M Slot[] GetSlots()
+  M Void SetSlots(Slot[] slots)
+  M SlotV2[] GetSlotsV2()
+  M SlotV3[] GetSlotsV3()
+  M Void SetSlotsV2(SlotV2[] slots)
+  M Void SetSlotsV3(SlotV3[] slots)
+  M Void GetSlotExpressions(GenericSignal[]& slotExpressions)
+  M Void SetSlotExpressions(GenericSignal[] slotExpreesions)
+  M Void SaveToXmlFile(String templateFile)
+  M Void LoadFromXmlFile(String templateFile)
+### NXOpen.Mechatronics.ExpressionBlockCollection : TaggedObjectCollection
+  P Tag : Tag
+  M ExpressionBlockObject[] ToArray()
+  M ExpressionBlockBuilder CreateExpressionBlockBuilder(ExpressionBlockObject expressionBlockObject)
+  M ExpressionBlockObject FindObject(String name)
+### NXOpen.Mechatronics.ExpressionBlockFormula : NXObject
+### NXOpen.Mechatronics.ExpressionBlockFormulaBuilder : RuntimeFormulaBuilder
+  P FormulaComment : String [rw]
+### NXOpen.Mechatronics.ExpressionBlockFormulaCollection : TaggedObjectCollection
+  P Tag : Tag
+  M ExpressionBlockFormula[] ToArray()
+  M ExpressionBlockFormulaBuilder CreateExpressionBlockFormulaBuilder(ExpressionBlockFormula expressionBlockFormula)
+  M ExpressionBlockFormula FindObject(String name)
+### NXOpen.Mechatronics.ExpressionBlockObject : NXObject
+### NXOpen.Mechatronics.ExternalSignalConfigurationObject : NXObject
+### NXOpen.Mechatronics.FixedJoint : PhysicsJoint
+### NXOpen.Mechatronics.GenericSignal : TransientObject
+  P AdapterName : String [rw]
+  P Address : String [rw]
+  P ArrayExpression : Expression [rw]
+  P AssignedFormula : AdapterFormula [rw]
+  P BoolExpression : Expression [rw]
+  P BoolValue : Boolean [rw]
+  P Comment : String [rw]
+  P ConnectionName : String [rw]
+  P DataType : DataTypes [rw]
+  P DoubleExpression : Expression [rw]
+  P DoubleValue : Double [rw]
+  P EditedSignal : AdapterSignal [rw]
+  P ExternalDataType : ExternalDataTypes [rw]
+  P ExternalSignalName : String [rw]
+  P FormulaText : String [rw]
+  P IOType : IOTypes [rw]
+  P IntegerExpression : Expression [rw]
+  P IntegerValue : Int32 [rw]
+  P Name : String [rw]
+  P PhysicsObject : NXObject [rw]
+  P PropertyIndex : Int32 [rw]
+  P SignalId : Int32 [rw]
+  P SlotType : SlotTypes [rw]
+  P StringExpression : Expression [rw]
+  P StringValue : String [rw]
+  P Unit : Unit [rw]
+  M Void GetBoolArrayValue(Boolean[]& boolArrayValue)
+  M Void SetBoolArrayValue(Boolean[] boolArrayValue)
+  M Void GetIntArrayValue(Int32[]& intArrayValue)
+  M Void SetIntArrayValue(Int32[] intArrayValue)
+  M Void GetDoubleArrayValue(Double[]& doubleArrayValue)
+  M Void SetDoubleArrayValue(Double[] doubleArrayValue)
+  M Void GetStringArrayValue(String[]& strArrayValue)
+  M Void SetStringArrayValue(String[] strArrayValue)
+### NXOpen.Mechatronics.LimitSwitch : DisplayableObject
+### NXOpen.Mechatronics.MATLABSignalConnection : DisplayableObject
+### NXOpen.Mechatronics.MATLABSignalConnectionBuilder : Builder
+  P AdapterIdentify : SignalAdapter [rw]
+  P MATLABSignalName : String [rw]
+  P MATLABSignalPort : DataPortType [rw]
+  P MATLABSignalType : DataType [rw]
+  P ModelName : String [rw]
+  P ResultName : String [rw]
+  P SignalIdentify : NXObject [rw]
+  P StreamIO : Int32 [rw]
+### NXOpen.Mechatronics.MATLABSignalConnectionBuilderList : TaggedObject
+  P Length : Int32
+  M Void Append(MATLABSignalConnectionBuilder[] objects)
+  M Void Append(MATLABSignalConnectionBuilder object)
+  M Void ClearIndex(Int32 deleteIdx)
+  M Int32 FindIndex(MATLABSignalConnectionBuilder obj)
+  M MATLABSignalConnectionBuilder FindItem(Int32 index)
+  M Void Erase(Int32 index)
+  M Void Erase(Int32 index, DeleteOption deleteOption)
+  M Void Erase(MATLABSignalConnectionBuilder obj)
+  M Void Erase(MATLABSignalConnectionBuilder obj, DeleteOption deleteOption)
+  M Void Clear()
+  M Void Clear(DeleteOption deleteOption)
+  M MATLABSignalConnectionBuilder[] GetContents()
+  M Void SetContents(MATLABSignalConnectionBuilder[] objects)
+  M Void Swap(Int32 index1, Int32 index2)
+  M Void Swap(MATLABSignalConnectionBuilder object1, MATLABSignalConnectionBuilder object2)
+  M Void Insert(Int32 location, MATLABSignalConnectionBuilder object)
+  M Void MoveToTop(Int32 index)
+  M Void MoveToBottom(Int32 index)
+### NXOpen.Mechatronics.MATLABSignalConnectionCollection : TaggedObjectCollection
+  P Tag : Tag
+  M MATLABSignalConnection[] ToArray()
+  M MATLABSignalConnection FindObject(String name)
+  M MATLABSignalConnectionBuilder CreateSignalConnectionBuilder(MATLABSignalConnection connection)
+### NXOpen.Mechatronics.McdSignalServerConfigurationtype : Enum
+  enum: Shm, Tcp, Udp, Ua
+### NXOpen.Mechatronics.MCDSignalServerConfigurationBuilder : Builder
+  P OPCUAServer : OPCUAServerBuilder
+  P SHMSignalProvider : SHMSignalProviderBuilder
+  P TCPSignalServer : TCPSignalServerBuilder
+  P UDPSignalServer : UDPSignalServerBuilder
+### NXOpen.Mechatronics.MCDSignalServerConfigurationCollection : TaggedObjectCollection
+  P Tag : Tag
+  M MCDSignalServerConfigurationObject[] ToArray()
+  M MCDSignalServerConfigurationBuilder CreateMCDSignalServerConfigurationBuilder(MCDSignalServerConfigurationObject pMCDSignalServerConfigurationObject)
+  M MCDSignalServerConfigurationObject FindObject(String name)
+### NXOpen.Mechatronics.MCDSignalServerConfigurationObject : NXObject
+### NXOpen.Mechatronics.ObjectSink : DisplayableObject
+### NXOpen.Mechatronics.ObjectSource : DisplayableObject
+### NXOpen.Mechatronics.OPCClientBuilder : Builder
+  P HostName : String [rw]
+  P OpcFileBrowser : String [rw]
+  P SelectedConfigurationName : String [rw]
+  P SelectedConfigurationPart : Part [rw]
+  P ServerProgID : String [rw]
+  P ServerType : ServerOption [rw]
+  P UpdateTime : Expression
+  M Void DeleteTags()
+  M Void AddTags()
+  M Void GetAvailableItems(String[]& tagName, TagDataType[]& tagType)
+  M Void SetAvailableItems(String[] tagName, TagDataType[] tagType)
+  M Void GetItemAttributes(TagAttribute[]& attr)
+  M Void SetItemAttributes(TagAttribute[] attr)
+  M String[] GetServerNames()
+  M Void SetServerNames(String[] names)
+  M TagInfo[] GetServerTags(String serverName)
+  M Void GetServerInfos(String serverName, Part ownerPart, TagInfo[]& tagInfos)
+  M Void GetServerTagsEx(String serverName, TagInfoEx[]& tagInfos)
+  M Void SetServerTagsEx(String serverName, TagInfoEx[] tagInfos)
+  M Void SetServerInfos(String serverName, Part ownerPart, TagInfo[] tagInfos)
+  M ServerInfo[] GetServers()
+  M Void SetServers(ServerInfo[] serverInfos)
+  M Int32 GetServerUpdateMethod(String progID)
+  M Void SetServerUpdateMethod(String progID, Int32 updateMethod)
+  M Void GetTags(String serverName, GenericTagInfo[]& tagInfos)
+  M Void SetTags(String serverName, GenericTagInfo[] tagInfos)
+  M String GetTagArrayDisplayName(String progID, String strTagId)
+  M Void SetTagArrayDisplayName(String progID, String strTagId, String pArrayDisplayName)
+### NXOpen.Mechatronics.OPCUAClientBuilder : Builder
+  P SelectedConfigurationName : String [rw]
+  P SelectedConfigurationPart : Part [rw]
+  M String[] GetServerNames()
+  M Void SetServerNames(String[] names)
+  M TagInfoV2[] GetServerTagsV2(String serverName)
+  M Void SetServerTagsV2(String serverName, TagInfoV2[] tagInfos)
+  M ServerInfo[] GetServers()
+  M Void SetServers(ServerInfo[] serverInfos)
+### NXOpen.Mechatronics.OPCUAServerBuilder : Builder
+  P SamplingRate : Double [rw]
+  P ServerName : String [rw]
+  M SignalInfo[] GetSignals()
+  M Void SetSignals(SignalInfo[] signalInfos)
+### NXOpen.Mechatronics.SpeedPositionControlDirectiontype : Enum
+  enum: Parallel, Perpendicular
+### NXOpen.Mechatronics.SpeedPositionControlBuilderTargetparameter : Enum
+  enum: BoxXLength, BoxYLength, BoxZLength, CylinderHeight, CylinderRadius, Offset, Expression
+### NXOpen.Mechatronics.PositionControl : PhysicsConstraint
+### NXOpen.Mechatronics.PositionSensor : DisplayableObject
+### NXOpen.Mechatronics.RigidBody : DisplayableObject
+### NXOpen.Mechatronics.SelectAdapterSignal : TaggedObject
+  P Value : AdapterSignal [rw]
+  M Void SetValue(AdapterSignal selection, View view, Point3d point)
+  M Void GetValue(AdapterSignal& selection, View& view, Point3d& point)
+  M Void SetValue(SnapType snapType, AdapterSignal selection1, View view1, Point3d point1, AdapterSignal selection2, View view2, Point3d point2)
+  M Void GetValue(SnapType& snapType, AdapterSignal& selection1, View& view1, Point3d& point1, AdapterSignal& selection2, View& view2, Point3d& point2)
+  M Void SetValue(AdapterSignal selection, CaeSubType caeSubType, Int32 caeSubId)
+  M AdapterSignal GetValue(CaeSubType& caeSubType, Int32& caeSubId)
+  M Boolean Validate()
+### NXOpen.Mechatronics.SelectCollisionSensor : TaggedObject
+  P Value : CollisionSensor [rw]
+  M Void SetValue(CollisionSensor selection, View view, Point3d point)
+  M Void GetValue(CollisionSensor& selection, View& view, Point3d& point)
+  M Void SetValue(SnapType snapType, CollisionSensor selection1, View view1, Point3d point1, CollisionSensor selection2, View view2, Point3d point2)
+  M Void GetValue(SnapType& snapType, CollisionSensor& selection1, View& view1, Point3d& point1, CollisionSensor& selection2, View& view2, Point3d& point2)
+  M Void SetValue(CollisionSensor selection, CaeSubType caeSubType, Int32 caeSubId)
+  M CollisionSensor GetValue(CaeSubType& caeSubType, Int32& caeSubId)
+  M Boolean Validate()
+### NXOpen.Mechatronics.SelectCollisionSensorList : TaggedObject
+  P DuplicatesAllowed : Boolean
+  P Size : Int32
+  M Boolean Add(CollisionSensor object)
+  M Boolean Add(CollisionSensor[] objects)
+  M Boolean AddWithViews(CollisionSensor[] objects, View[] views)
+  M Boolean Add(SelectionMethod inputSelectionMethod)
+  M Boolean Add(CollisionSensor selection, View view, Point3d point)
+  M Boolean Remove(CollisionSensor object)
+  M Boolean Remove(CollisionSensor object, View view)
+  M Boolean Remove(SnapType snapType, CollisionSensor selection1, View view1, Point3d point1, CollisionSensor selection2, View view2, Point3d point2)
+  M Boolean RemoveArray(CollisionSensor[] objects)
+  M Boolean Remove(SelectionMethod inputSelectionMethod)
+  M Void Clear()
+  M Boolean Contains(CollisionSensor object)
+  M Void SetArray(CollisionSensor[] objects)
+  M CollisionSensor[] GetArray()
+  M SelectObject[] GetSelectObjectArray()
+  M Boolean Add(SnapType snapType, CollisionSensor selection1, View view1, Point3d point1, CollisionSensor selection2, View view2, Point3d point2)
+  M Boolean Add(CollisionSensor selection, CaeSubType caeSubType, Int32 caeSubId)
+  M Boolean Validate()
+### NXOpen.Mechatronics.SelectRigidBody : TaggedObject
+  P Value : RigidBody [rw]
+  M Void SetValue(RigidBody selection, View view, Point3d point)
+  M Void GetValue(RigidBody& selection, View& view, Point3d& point)
+  M Void SetValue(SnapType snapType, RigidBody selection1, View view1, Point3d point1, RigidBody selection2, View view2, Point3d point2)
+  M Void GetValue(SnapType& snapType, RigidBody& selection1, View& view1, Point3d& point1, RigidBody& selection2, View& view2, Point3d& point2)
+  M Void SetValue(RigidBody selection, CaeSubType caeSubType, Int32 caeSubId)
+  M RigidBody GetValue(CaeSubType& caeSubType, Int32& caeSubId)
+  M Boolean Validate()
+### NXOpen.Mechatronics.SelectRigidBodyList : TaggedObject
+  P DuplicatesAllowed : Boolean
+  P Size : Int32
+  M Boolean Add(RigidBody object)
+  M Boolean Add(RigidBody[] objects)
+  M Boolean AddWithViews(RigidBody[] objects, View[] views)
+  M Boolean Add(SelectionMethod inputSelectionMethod)
+  M Boolean Add(RigidBody selection, View view, Point3d point)
+  M Boolean Remove(RigidBody object)
+  M Boolean Remove(RigidBody object, View view)
+  M Boolean Remove(SnapType snapType, RigidBody selection1, View view1, Point3d point1, RigidBody selection2, View view2, Point3d point2)
+  M Boolean RemoveArray(RigidBody[] objects)
+  M Boolean Remove(SelectionMethod inputSelectionMethod)
+  M Void Clear()
+  M Boolean Contains(RigidBody object)
+  M Void SetArray(RigidBody[] objects)
+  M RigidBody[] GetArray()
+  M SelectObject[] GetSelectObjectArray()
+  M Boolean Add(SnapType snapType, RigidBody selection1, View view1, Point3d point1, RigidBody selection2, View view2, Point3d point2)
+  M Boolean Add(RigidBody selection, CaeSubType caeSubType, Int32 caeSubId)
+  M Boolean Validate()
+### NXOpen.Mechatronics.SelectSignal : TaggedObject
+  P Value : Signal [rw]
+  M Void SetValue(Signal selection, View view, Point3d point)
+  M Void GetValue(Signal& selection, View& view, Point3d& point)
+  M Void SetValue(SnapType snapType, Signal selection1, View view1, Point3d point1, Signal selection2, View view2, Point3d point2)
+  M Void GetValue(SnapType& snapType, Signal& selection1, View& view1, Point3d& point1, Signal& selection2, View& view2, Point3d& point2)
+  M Void SetValue(Signal selection, CaeSubType caeSubType, Int32 caeSubId)
+  M Signal GetValue(CaeSubType& caeSubType, Int32& caeSubId)
+  M Boolean Validate()
+### NXOpen.Mechatronics.SelectSignalList : TaggedObject
+  P DuplicatesAllowed : Boolean
+  P Size : Int32
+  M Boolean Add(Signal object)
+  M Boolean Add(Signal[] objects)
+  M Boolean AddWithViews(Signal[] objects, View[] views)
+  M Boolean Add(SelectionMethod inputSelectionMethod)
+  M Boolean Add(Signal selection, View view, Point3d point)
+  M Boolean Remove(Signal object)
+  M Boolean Remove(Signal object, View view)
+  M Boolean Remove(SnapType snapType, Signal selection1, View view1, Point3d point1, Signal selection2, View view2, Point3d point2)
+  M Boolean RemoveArray(Signal[] objects)
+  M Boolean Remove(SelectionMethod inputSelectionMethod)
+  M Void Clear()
+  M Boolean Contains(Signal object)
+  M Void SetArray(Signal[] objects)
+  M Signal[] GetArray()
+  M SelectObject[] GetSelectObjectArray()
+  M Boolean Add(SnapType snapType, Signal selection1, View view1, Point3d point1, Signal selection2, View view2, Point3d point2)
+  M Boolean Add(Signal selection, CaeSubType caeSubType, Int32 caeSubId)
+  M Boolean Validate()
+### NXOpen.Mechatronics.SHMSignalClientBuilder : Builder
+  P SelectedConfigurationName : String [rw]
+  P SelectedConfigurationPart : Part [rw]
+  M Void RefreshRegisteredInstances(String[] instanceNames)
+  M Void SetSignals(String configurationName, SHMSignal[] signalInfo)
+  M SHMSignal[] GetSignals(String configurationName)
+  M Void SetSignalsEx(String configurationName, SHMSignalEx[] signalInfo)
+  M SHMSignalEx[] GetSignalsEx(String configurationName)
+  M Void SetSignalsExV2(String configurationName, Part ownerPart, SHMSignalEx[] signalInfo)
+  M SHMSignalEx[] GetSignalsExV2(String configurationName, Part ownerPart)
+  M Void SetSHMInstance(String instanceName, EndianType eEndianType, String strStatus)
+  M Void GetSHMInstance(String instanceName, EndianType& eEndianType, String& strStatus)
+  M Void RefreshInstances(String[] instanceNames, Boolean isEditInstanceName)
+  M Void SetSHMInstanceV2(String instanceName, Part ownerPart, EndianType eEndianType, String strStatus)
+  M EndianType GetSHMEndianType(String instanceName, Part ownerPart)
+  M String GetSHMStatus(String instanceName, Part ownerPart)
+  M Void GetInstanceNames(String[]& instanceNames)
+  M Void RefreshInstancesV2(String[] instanceNames)
+  M Void RefreshInstancesV3(Part[] ownerPart, String[] instanceNames)
+  M Void ChangeInstanceName(String oldInstanceName, String newInstanceName)
+  M Void ChangeInstanceNameV2(String oldInstanceName, Part ownerPart, String newInstanceName)
+### NXOpen.Mechatronics.SHMSignalConnection : DisplayableObject
+### NXOpen.Mechatronics.SHMSignalConnectionBuilder : Builder
+  P AdapterObject : SignalAdapter [rw]
+  P Endian : EndianType [rw]
+  P ResultName : String [rw]
+  P SHMName : String [rw]
+  P SHMSignalAccess : SHMSignalAccessType [rw]
+  P SHMSignalName : String [rw]
+  P SHMSignalType : DataType [rw]
+  P SignalObject : NXObject [rw]
+  P StreamIO : StreamIOType [rw]
+### NXOpen.Mechatronics.SHMSignalConnectionBuilderList : TaggedObject
+  P Length : Int32
+  M Void Append(SHMSignalConnectionBuilder[] objects)
+  M Void Append(SHMSignalConnectionBuilder object)
+  M Void ClearIndex(Int32 deleteIdx)
+  M Int32 FindIndex(SHMSignalConnectionBuilder obj)
+  M SHMSignalConnectionBuilder FindItem(Int32 index)
+  M Void Erase(Int32 index)
+  M Void Erase(Int32 index, DeleteOption deleteOption)
+  M Void Erase(SHMSignalConnectionBuilder obj)
+  M Void Erase(SHMSignalConnectionBuilder obj, DeleteOption deleteOption)
+  M Void Clear()
+  M Void Clear(DeleteOption deleteOption)
+  M SHMSignalConnectionBuilder[] GetContents()
+  M Void SetContents(SHMSignalConnectionBuilder[] objects)
+  M Void Swap(Int32 index1, Int32 index2)
+  M Void Swap(SHMSignalConnectionBuilder object1, SHMSignalConnectionBuilder object2)
+  M Void Insert(Int32 location, SHMSignalConnectionBuilder object)
+  M Void MoveToTop(Int32 index)
+  M Void MoveToBottom(Int32 index)
+### NXOpen.Mechatronics.SHMSignalConnectionCollection : TaggedObjectCollection
+  P Tag : Tag
+  M SHMSignalConnection[] ToArray()
+  M SHMSignalConnection FindObject(String name)
+  M SHMSignalConnectionBuilder CreateSHMSignalConnectionBuilder(SHMSignalConnection connection)
+### NXOpen.Mechatronics.SHMSignalProviderBuilder : Builder
+  P CreateShm : Boolean [rw]
+  P IsLittleEndian : Boolean [rw]
+  P ShmMutex : String [rw]
+  P ShmName : String [rw]
+  M SignalInfo[] GetSHMSignals()
+  M GenericServerTagInfo[] GetSHMServerSignals()
+  M Void SetSHMSignals(SignalInfo[] signalInfos)
+  M Void SetSHMServerSignals(GenericServerTagInfo[] signalInfos)
+### NXOpen.Mechatronics.Signal : NXObject
+### NXOpen.Mechatronics.SignalAdapter : DisplayableObject
+### NXOpen.Mechatronics.SignalConnection : DisplayableObject
+### NXOpen.Mechatronics.SignalConnectionBuilder : Builder
+  P AdapterTag : SignalAdapter [rw]
+  P OPCServerName : String [rw]
+  P OPCSignalAccess : TagAccess [rw]
+  P OPCSignalName : String [rw]
+  P OPCSignalType : DataType [rw]
+  P ResultName : String [rw]
+  P SignalTag : NXObject [rw]
+  P StreamIO : Int32 [rw]
+### NXOpen.Mechatronics.SignalConnectionBuilderList : TaggedObject
+  P Length : Int32
+  M Void Append(SignalConnectionBuilder[] objects)
+  M Void Append(SignalConnectionBuilder object)
+  M Void ClearIndex(Int32 deleteIdx)
+  M Int32 FindIndex(SignalConnectionBuilder obj)
+  M SignalConnectionBuilder FindItem(Int32 index)
+  M Void Erase(Int32 index)
+  M Void Erase(Int32 index, DeleteOption deleteOption)
+  M Void Erase(SignalConnectionBuilder obj)
+  M Void Erase(SignalConnectionBuilder obj, DeleteOption deleteOption)
+  M Void Clear()
+  M Void Clear(DeleteOption deleteOption)
+  M SignalConnectionBuilder[] GetContents()
+  M Void SetContents(SignalConnectionBuilder[] objects)
+  M Void Swap(Int32 index1, Int32 index2)
+  M Void Swap(SignalConnectionBuilder object1, SignalConnectionBuilder object2)
+  M Void Insert(Int32 location, SignalConnectionBuilder object)
+  M Void MoveToTop(Int32 index)
+  M Void MoveToBottom(Int32 index)
+### NXOpen.Mechatronics.SignalConnectionCollection : TaggedObjectCollection
+  P Tag : Tag
+  M SignalConnection[] ToArray()
+  M SignalConnection FindObject(String name)
+  M SignalConnectionBuilder CreateSignalConnectionBuilder(SignalConnection connection)
+### NXOpen.Mechatronics.SignalMappingConnection : DisplayableObject
+### NXOpen.Mechatronics.SignalMappingConnectionBuilderList : TaggedObject
+  P Length : Int32
+  M Void Append(SignalMappingConnectionBuilder[] objects)
+  M Void Append(SignalMappingConnectionBuilder object)
+  M Void ClearIndex(Int32 deleteIdx)
+  M Int32 FindIndex(SignalMappingConnectionBuilder obj)
+  M SignalMappingConnectionBuilder FindItem(Int32 index)
+  M Void Erase(Int32 index)
+  M Void Erase(Int32 index, DeleteOption deleteOption)
+  M Void Erase(SignalMappingConnectionBuilder obj)
+  M Void Erase(SignalMappingConnectionBuilder obj, DeleteOption deleteOption)
+  M Void Clear()
+  M Void Clear(DeleteOption deleteOption)
+  M SignalMappingConnectionBuilder[] GetContents()
+  M Void SetContents(SignalMappingConnectionBuilder[] objects)
+  M Void Swap(Int32 index1, Int32 index2)
+  M Void Swap(SignalMappingConnectionBuilder object1, SignalMappingConnectionBuilder object2)
+  M Void Insert(Int32 location, SignalMappingConnectionBuilder object)
+  M Void MoveToTop(Int32 index)
+  M Void MoveToBottom(Int32 index)
+### NXOpen.Mechatronics.SlidingJoint : PhysicsJoint
+### NXOpen.Mechatronics.SpeedControl : PhysicsConstraint
+### NXOpen.Mechatronics.SymbolTable : NXObject
+### NXOpen.Mechatronics.SymbolTableBuilder : Builder
+  P Name : String [rw]
+  M Symbol[] GetSymbols()
+  M Void SetSymbols(Symbol[] symbols)
+  M SymbolV2[] GetSymbolsV2()
+  M Void SetSymbolsV2(SymbolV2[] symbols)
+### NXOpen.Mechatronics.SymbolTableCollection : TaggedObjectCollection
+  P Tag : Tag
+  M SymbolTable[] ToArray()
+  M SymbolTableBuilder CreateSymbolTableBuilder(SymbolTable symbolTable)
+  M SymbolTable FindObject(String name)
+### NXOpen.Mechatronics.TCPSignalServerBuilder : Builder
+  P SelectedConfigurationName : String [rw]
+  M String[] GetConnectionNames()
+  M Void SetConnectionNames(String[] names)
+  M Void GetConnectionInformation(String connectionName, String& remoteIP, Int32& remotePort, String& localIP, Int32& localPort, Int32& rcvBufSize, Int32& sendBufSize, Double& updateTime, Signal[]& signals)
+  M Void SetConnectionInformation(String connectionName, String remoteIP, Int32 remotePort, String localIP, Int32 localPort, Int32 rcvBufSize, Int32 sendBufSize, Double updateTime, Signal[] signals)
+### NXOpen.Mechatronics.TransportSurface : PhysicsJoint
+### NXOpen.Mechatronics.UDPSignalClientBuilder : Builder
+  P SelectedConfigurationName : String [rw]
+  P SelectedConfigurationPart : Part [rw]
+  M String[] GetConnectionNames(Part[]& ownerParts)
+  M Void SetConnectionNames(Part[] ownerParts, String[] names)
+  M Void GetConnectionInformation(String connectionName, Part ownerPart, Int32& castMode, String& remoteIP, Int32& remotePort, String& localIP, Int32& localPort, String& groupIP, Int32& rcvBufSize, Int32& sendBufSize, Double& updateTime, Signal[]& signals)
+  M Void SetConnectionInformation(String connectionName, Part ownerPart, Int32 castMode, String remoteIP, Int32 remotePort, String localIP, Int32 localPort, String groupIP, Int32 rcvBufSize, Int32 sendBufSize, Double updateTime, Signal[] signals)
+  M Void GetConnectionInformationV2(String connectionName, Part ownerPart, Int32& castMode, String& remoteIP, Int32& remotePort, Int32& localPort, String& groupIP, JaTcpclientEndiantype& eEndian, Int32& rcvBufSize, Int32& sendBufSize, Double& updateTime, SignalEx[]& signals)
+  M Void SetConnectionInformationV2(String connectionName, Part ownerPart, Int32 castMode, String remoteIP, Int32 remotePort, Int32 localPort, String groupIP, JaTcpclientEndiantype eEndian, Int32 rcvBufSize, Int32 sendBufSize, Double updateTime, SignalEx[] signals)
+  M Void GetConnectionInformationEx(String connectionName, Part ownerPart, Int32& castMode, String& remoteIP, Int32& remotePort, String& localIP, Int32& localPort, String& groupIP, Int32& rcvBufSize, Int32& sendBufSize, Double& updateTime, SignalEx[]& signals)
+  M Void SetConnectionInformationEx(String connectionName, Part ownerPart, Int32 castMode, String remoteIP, Int32 remotePort, String localIP, Int32 localPort, String groupIP, Int32 rcvBufSize, Int32 sendBufSize, Double updateTime, SignalEx[] signals)
+### NXOpen.Mechatronics.UDPSignalServerBuilder : Builder
+  P SelectedConfigurationName : String [rw]
+  M String[] GetInstanceNames()
+  M Void SetConnectionNames(String[] names)
+  M Void GetConnectionInformation(String connectionName, Int32& castMode, String& remoteIP, Int32& remotePort, String& localIP, Int32& localPort, String& groupIP, Int32& rcvBufSize, Int32& sendBufSize, Double& updateTime, Signal[]& signals)
+  M Void SetConnectionInformation(String connectionName, Int32 castMode, String remoteIP, Int32 remotePort, String localIP, Int32 localPort, String groupIP, Int32 rcvBufSize, Int32 sendBufSize, Double updateTime, Signal[] signals)
+  M Void SetInstanceConnectionMode(Part ownerPart, String connectionName, Protocol connectionMode)
+### NXOpen.Mechatronics.ObjectSinkBuilder+SignalSinkSourceType : Enum
+  enum: Allcopiedobjects, Selectedsources
+### NXOpen.Mechatronics.SignalAdapterBuilder+SignalData : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.SignalAdapterBuilder+_SignalData : ValueType
+### NXOpen.Mechatronics.SignalAdapterBuilder+SignalDataV2 : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.SignalAdapterBuilder+_SignalDataV2 : ValueType
+### NXOpen.Mechatronics.SignalBuilder+ExternalSignalIOType : Enum
+  enum: Input, Output, Inout
+### NXOpen.Mechatronics.SignalBuilder+ExternalSignalDataType : Enum
+  enum: Bool, Byte, Word, Int, Dword, Dint, Real, Lreal, String
+### NXOpen.Mechatronics.SignalBuilder+Signal : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.SignalBuilder+_Signal : ValueType
+### NXOpen.Mechatronics.SignalBuilder+SignalV2 : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.SignalBuilder+_SignalV2 : ValueType
+### NXOpen.Mechatronics.EtherNetIPClientBuilder+ConnectionTransportType : Enum
+  enum: ExclusiveOwner, ListenOnly, InputOnly, RedaundantOwner, Unknow
+### NXOpen.Mechatronics.EtherNetIPClientBuilder+SignalEx : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.EtherNetIPClientBuilder+_SignalEx : ValueType
+### NXOpen.Mechatronics.MATLABClientBuilder+SignalData : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.MATLABClientBuilder+_SignalData : ValueType
+### NXOpen.Mechatronics.ModbusTCPClientBuilder+SignalEx : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.ModbusTCPClientBuilder+_SignalEx : ValueType
+### NXOpen.Mechatronics.OPCUAServerBuilder+SignalInfo : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.OPCUAServerBuilder+_SignalInfo : ValueType
+### NXOpen.Mechatronics.SHMSignalClientBuilder+SHMSignal : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.SHMSignalClientBuilder+_SHMSignal : ValueType
+### NXOpen.Mechatronics.SHMSignalClientBuilder+SHMSignalEx : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.SHMSignalClientBuilder+_SHMSignalEx : ValueType
+### NXOpen.Mechatronics.SHMSignalConnectionBuilder+SHMSignalAccessType : Enum
+  enum: Read, Write
+### NXOpen.Mechatronics.SHMSignalProviderBuilder+SignalInfo : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.SHMSignalProviderBuilder+_SignalInfo : ValueType
+### NXOpen.Mechatronics.TCPClientBuilder+Signal : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.TCPClientBuilder+_Signal : ValueType
+### NXOpen.Mechatronics.TCPClientBuilder+SignalEx : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.TCPClientBuilder+_SignalEx : ValueType
+### NXOpen.Mechatronics.TCPSignalServerBuilder+Signal : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.TCPSignalServerBuilder+_Signal : ValueType
+### NXOpen.Mechatronics.UDPSignalClientBuilder+Signal : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.UDPSignalClientBuilder+_Signal : ValueType
+### NXOpen.Mechatronics.UDPSignalClientBuilder+SignalEx : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.UDPSignalClientBuilder+_SignalEx : ValueType
+### NXOpen.Mechatronics.UDPSignalServerBuilder+Signal : ValueType
+  M String ToString()
+### NXOpen.Mechatronics.UDPSignalServerBuilder+_Signal : ValueType
+### workPart.PhysicsManager type = NXOpen.Mechatronics.PhysicsManager

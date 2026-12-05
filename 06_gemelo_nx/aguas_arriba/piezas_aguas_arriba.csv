@@ -1,0 +1,56 @@
+﻿Pieza;Uso en MCD;Descripción;X min;X max;Y min;Y max;Z min;Z max
+UP_U211_TANQUE;visual;Tanque de preparación U-211 (10.000 L en planta). Hueco, translúcido;-8960;-7640;-660;660;0;2010
+UP_U211_NIVEL;movil;Superficie del producto en U-211. Sliding Joint en Z (−550 a +900) para animar el nivel;-8935;-7665;-635;635;1000;1015
+UP_U211_AGITADOR;movil;Eje y paletas del agitador M-211. Hinge Joint en Z + Speed Control;-8600;-8000;-300;300;600;2150
+UP_M211_MOTOR;visual;Motorreductor del agitador M-211;-8460;-8140;-160;160;2150;2450
+UP_TOLVA_POLVOS;visual;Tolva de polvos (azúcar, leche en polvo, estabilizantes) con su estructura;-8650;-7950;-1650;-950;0;2700
+UP_POLVO;visual;Polvo dentro de la tolva;-8600;-8000;-1600;-1000;2000;2350
+UP_M212_VALVULA_ROTATIVA;visual;Válvula rotativa dosificadora M-212 bajo la tolva;-8410;-8040;-1410;-1190;1700;1900
+UP_P212_BOMBA;visual;Bomba centrífuga P-212 con su motor;-7480;-6850;-150;150;0;310
+UP_U212_SKID;visual;Bastidor (skid) del tren térmico U-212;-7000;-5300;-1100;900;0;120
+UP_U212_REGENERACION;visual;Sección de regeneración del intercambiador de placas;-6950;-6550;-450;450;120;1500
+UP_U212_CALENTAMIENTO;visual;Sección de calentamiento (agua caliente);-6250;-5900;-450;450;120;1500
+UP_U212_ENFRIAMIENTO;visual;Sección de enfriamiento a temperatura de inoculación (43 °C Y1/Y2, 24 °C Y3);-5800;-5400;-450;450;120;1500
+UP_M214_HOMOGENIZADOR;visual;Homogenizador M-214 (entre regeneración y calentamiento);-6530;-6270;450;1050;120;960
+UP_U212_TUBO_RETENCION;visual;Tubo de retención (835 L en planta) en zig-zag: mantiene el producto a temperatura de pasteurización;-6340;-5460;-840;-760;260;1380
+UP_FDV212_VALVULA_DESVIO;visual;Válvula de desvío de flujo FDV-212 (PCC 1): si la temperatura cae bajo el SP devuelve el producto a U-211. Solo visual (puede cambiar de color con Display Changer);-6363;-6237;-863;-737;1500;1635
+UP_TUB_DESVIO_U211;visual;Línea de desvío FDV-212 → U-211 cuando T < SP;-8322;-6238;-1022;-578;1478;2322
+UP_COLECTOR_LLENADO;visual;Colector de llenado de los fermentadores (válvulas automáticas XV-22xA);-4930;-4870;-2280;2280;2670;2730
+UP_COLECTOR_DESCARGA;visual;Colector de descarga: el PLC asigna el fermentador libre, limpio y habilitado (arbitraje ISA-88);-3730;-3670;-2280;2280;120;180
+UP_U221_TANQUE;visual;Fermentador U221 (10.000 L en planta) con camisa de agua. Hueco, translúcido;-4865;-3735;-2815;-1685;0;2210
+UP_U221_NIVEL;movil;Superficie del producto en U221. Sliding Joint en Z (−700 a +850);-4835;-3765;-2785;-1715;1300;1315
+UP_U221_AGITADOR;movil;Agitador de U221. Hinge Joint en Z + Speed Control;-4560;-4040;-2510;-1990;800;2350
+UP_U221_MOTOR;visual;Motorreductor del agitador de U221;-4450;-4150;-2400;-2100;2350;2620
+UP_XV221A;visual;Válvula de llenado XV-221A. Solo visual (puede cambiar de color con Display Changer);-4699;-4601;-2299;-2201;2700;2805
+UP_XV221B;visual;Válvula de descarga XV-221B. Solo visual (puede cambiar de color con Display Changer);-4349;-4251;-2299;-2201;260;365
+UP_U222_TANQUE;visual;Fermentador U222 (10.000 L en planta) con camisa de agua. Hueco, translúcido;-4865;-3735;-1315;-185;0;2210
+UP_U222_NIVEL;movil;Superficie del producto en U222. Sliding Joint en Z (−700 a +850);-4835;-3765;-1285;-215;1300;1315
+UP_U222_AGITADOR;movil;Agitador de U222. Hinge Joint en Z + Speed Control;-4560;-4040;-1010;-490;800;2350
+UP_U222_MOTOR;visual;Motorreductor del agitador de U222;-4450;-4150;-900;-600;2350;2620
+UP_XV222A;visual;Válvula de llenado XV-222A. Solo visual (puede cambiar de color con Display Changer);-4699;-4601;-799;-701;2700;2805
+UP_XV222B;visual;Válvula de descarga XV-222B. Solo visual (puede cambiar de color con Display Changer);-4349;-4251;-799;-701;260;365
+UP_U223_TANQUE;visual;Fermentador U223 (10.000 L en planta) con camisa de agua. Hueco, translúcido;-4865;-3735;185;1315;0;2210
+UP_U223_NIVEL;movil;Superficie del producto en U223. Sliding Joint en Z (−700 a +850);-4835;-3765;215;1285;1300;1315
+UP_U223_AGITADOR;movil;Agitador de U223. Hinge Joint en Z + Speed Control;-4560;-4040;490;1010;800;2350
+UP_U223_MOTOR;visual;Motorreductor del agitador de U223;-4450;-4150;600;900;2350;2620
+UP_XV223A;visual;Válvula de llenado XV-223A. Solo visual (puede cambiar de color con Display Changer);-4699;-4601;701;799;2700;2805
+UP_XV223B;visual;Válvula de descarga XV-223B. Solo visual (puede cambiar de color con Display Changer);-4349;-4251;701;799;260;365
+UP_U224_TANQUE;visual;Fermentador U224 (10.000 L en planta) con camisa de agua. Hueco, translúcido;-4865;-3735;1685;2815;0;2210
+UP_U224_NIVEL;movil;Superficie del producto en U224. Sliding Joint en Z (−700 a +850);-4835;-3765;1715;2785;1300;1315
+UP_U224_AGITADOR;movil;Agitador de U224. Hinge Joint en Z + Speed Control;-4560;-4040;1990;2510;800;2350
+UP_U224_MOTOR;visual;Motorreductor del agitador de U224;-4450;-4150;2100;2400;2350;2620
+UP_XV224A;visual;Válvula de llenado XV-224A. Solo visual (puede cambiar de color con Display Changer);-4699;-4601;2201;2299;2700;2805
+UP_XV224B;visual;Válvula de descarga XV-224B. Solo visual (puede cambiar de color con Display Changer);-4349;-4251;2201;2299;260;365
+UP_P220_BOMBA;visual;Bomba de descarga P-220;-3430;-2800;-750;-450;0;280
+UP_U228_SEPARADOR;visual;Separador centrífugo U-228: concentra Y2 y saca el suero ácido S-551;-3150;-2450;550;1250;0;1350
+UP_U228_MOTOR;visual;Motor del separador;-2500;-2100;700;1100;0;450
+UP_TUB_SUERO;visual;Salida de suero ácido S-551;-2822;-2778;1200;2400;678;722
+UP_U225_ENFRIADOR;visual;Enfriador de canal ancho U-225: rompe el coágulo y enfría a 20/10/9 °C según receta;-2400;-1950;-800;-400;0;1450
+UP_XV225_Y3;visual;Válvula XV-225 hacia U-227 (receta Y3). Solo visual (puede cambiar de color con Display Changer);-1749;-1651;-1149;-1051;1300;1405
+UP_U227_TANQUE;visual;Tanque de maduración U-227 (Y3, 12 h a 9 °C). Hueco, translúcido;-1460;-540;-2460;-1540;0;1610
+UP_U227_NIVEL;movil;Superficie del producto en U-227. Sliding Joint en Z;-1435;-565;-2435;-1565;900;915
+UP_CIP200_TANQUES;visual;Estación CIP-200: tanques de soda, ácido y agua (3 circuitos);-7005;-5295;1500;2600;0;1505
+UP_PISO;colision;Piso de la zona aguas arriba (junto al piso existente, sin traslape);-9700;-200;-3000;3300;-20;0
+UP_TUBERIAS;visual;Todas las tuberías de proceso aguas arriba. Empalma con la tubería existente en (−1500, −600, 1700);-9600;-200;-2280;2280;120;2730
+UP_ROTULOS;visual;Rótulos de los equipos;-8502;-806;-2478;2442;458;2107
+UP_INSTRUMENTOS;visual;Transmisores TT/AT, celdas WT-212, FT-211 y XV-211;-9249;-1780;-2290;2290;760;2110

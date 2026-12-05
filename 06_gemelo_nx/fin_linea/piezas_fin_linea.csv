@@ -1,0 +1,40 @@
+﻿Pieza;Descripción;X min;X max;Y min;Y max;Z min;Z max
+FL_BANDA_BOTELLAS;Banda de botellas de U-233 a U-234 (cara superior Z = 900);-100;2780;-2075;-1925;880;900
+FL_BANDA_BOTELLAS_ESTRUCTURA;Rieles y patas de la banda de botellas;-100;2780;-2110;-1890;0;905
+FL_MOTOR_BANDA_BOTELLAS;Motorreductor de la banda de botellas;2700;2800;-2340;-2100;820;920
+FL_DESENREDADOR_BOTELLAS;Ordenador (desenredador) de botellas PEAD vacías que alimenta la banda;-200;500;-2950;-2080;0;1300
+FL_U233_BASE;Bastidor de la llenadora de botellas U-233;100;1200;-2830;-1550;0;880
+FL_U233_CARRUSEL;Carrusel de 12 válvulas de llenado (Hinge Joint en Z para animarlo) con tanque pulmón superior;220;1080;-2810;-1950;880;1550
+FL_U233_CAPSULADORA;Cabezal tapador (capsuladora) con tolva de tapas;870;1290;-2210;-1600;1100;1650
+FL_U233_MANGA;Túnel de manga termoencogible (etiqueta sleeve) con bobina;1450;1850;-2250;-1300;820;1350
+FL_ROT_U233;Rótulo U-233;409;1495;-3088;-3080;1434;1643
+FL_TUB_U227_U233;Producto madurado de U-227 al tanque de la llenadora. Empalma con la tubería existente en (−200, −2000, 400);-225;675;-2405;-1975;400;1725
+FL_U234B_INSPECCION;Túnel de inspección de botellas U-234 (volumen, metales y visión de tapa y etiqueta);1950;2350;-2330;-1670;880;1500
+FL_U234B_EXPULSOR;Expulsor de botellas rechazadas;2445;2495;-2420;-2120;905;960
+FL_CAJA_RECHAZO_BOTELLAS;Caja de rechazo de botellas;2350;2600;-1850;-1550;0;880
+FL_ROT_U234B;Rótulo U-234 botellas;1764;2539;-2348;-2340;1617;1684
+FL_BOTELLAS_MUESTRA;"Botellas de muestra sobre la banda (visual; la plantilla para un Object Source es FL_BOTELLA)";25;2635;-2035;-1965;900;1122
+FL_BOTELLA;Plantilla de botella (Ø70 × 205). Para Rigid Body + Object Source si se anima la línea;-55;15;-2035;-1965;900;1105
+FL_BANDA_TRANSFERENCIA_U242;Transferencia de botellas inspeccionadas hacia el encajonado U-242;2780;2940;-2075;-1150;880;900
+FL_BANDA_TRANSFERENCIA_ESTRUCTURA;Estructura de la transferencia;2745;2975;-2075;-1150;0;905
+FL_ROT_TRANSF;Rótulo de la transferencia;2860;2868;-1539;-1062;1124;1176
+FL_BANDA_SALIDA_CAJAS;Banda de salida de cajas de U-242 al paletizador (continúa la banda M-242, cara superior Z = 800);2650;2950;790;2500;780;800
+FL_BANDA_SALIDA_ESTRUCTURA;Estructura de la banda de salida de cajas;2615;2985;790;2500;0;805
+FL_CAJAS_MUESTRA;Cajas llenas de muestra en la banda de salida;2672;2928;1113;2337;802;882
+FL_TRANSPORTADOR_PALLETS;Transportador de rodillos de pallets: magazín → paletizado → envolvedora → etiquetado → cámara A-611;1160;2240;1400;6300;0;400
+FL_PALLETS_VACIOS;Magazín de pallets vacíos;1100;2300;1400;2400;400;1120
+FL_PALLET_PALETIZANDO;Pallet en la estación de paletizado;1100;2300;2450;3450;400;544
+FL_CAJAS_PALLET;Tres capas de cajas ya paletizadas (patrón 4 × 5);1180;2215;2500;3395;544;788
+FL_U241_ROBOT_IRB460;Robot paletizador de 4 ejes (forma de referencia del ABB IRB 460) con pinza de horquilla. Solo visual;1550;3150;2800;3500;0;2080
+FL_U241_CERCO;Cerco perimetral del paletizador con aberturas para pallets y cajas;975;3625;2275;3925;0;2000
+FL_ROT_U241;Rótulo U-241;3610;3618;2698;3507;2122;2353
+FL_U241_ENVOLVEDORA;Envolvedora de film estirable (mástil con carro y brazo);700;2550;3844;5380;0;2700
+FL_PALLET_ENVUELTO;Pallet terminado envuelto en film;1100;2300;4000;5000;400;1500
+FL_U241_ETIQUETADORA;Etiquetadora de pallets GS1-128 (SSCC) con su aplicador;2320;2850;5300;5600;0;1300
+FL_ROT_ENV;Rótulos de envolvedora y etiquetadora;1468;2960;3542;5280;1424;2043
+FL_A611_CAMARA;Cámara de producto terminado A-611 (2-6 °C): paneles aislados, sin techo para poder ver adentro;200;3400;5800;8800;0;3200
+FL_A611_CORTINA;Cortina de tiras en la puerta de la cámara;1140;2340;5860;5870;200;2200
+FL_A611_EVAPORADOR;Evaporador del sistema de frío;1300;2300;8010;8650;2500;3000
+FL_A611_PALLETS;Pallets almacenados (liberación 24 h Y1/Y2, 48 h Y3);100;3500;6200;8200;0;1250
+FL_ROT_A611;Rótulo A-611;1129;2469;5782;5790;2468;2769
+FL_PISO;Piso de la línea de botellas, del paletizador y de la cámara (junto al existente, sin traslape);-200;3900;-2800;9000;-20;0

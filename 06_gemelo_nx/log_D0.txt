@@ -1,0 +1,72 @@
+Kuajo etapa D0 KUAJO_L1_MCD
+11:22:30   conexion: SignalMappingConnection[SA_ACTUADORES_M232_M232]
+11:22:30   existe: conn=SA_ACTUADORES_M232_M232 ext=KUAJO.Online.M232 cfg=RSLinx OPC Server tipo=Opcda signal=SA_ACTUADORES:M232:HANDLE R-16064 adapter=SA_ACTUADORES
+11:22:30   conexion: SignalMappingConnection[SA_ACTUADORES_M242_M242]
+11:22:30   existe: conn=SA_ACTUADORES_M242_M242 ext=KUAJO.Online.M242 cfg=RSLinx OPC Server tipo=Opcda signal=SA_ACTUADORES:M242:HANDLE R-16065 adapter=SA_ACTUADORES
+11:22:30   conexion: SignalMappingConnection[SA_ACTUADORES_XY232A_XY232A]
+11:22:30   existe: conn=SA_ACTUADORES_XY232A_XY232A ext=KUAJO.Online.XY232A cfg=RSLinx OPC Server tipo=Opcda signal=SA_ACTUADORES:XY232A:HANDLE R-16066 adapter=SA_ACTUADORES
+11:22:30   conexion: SignalMappingConnection[SA_ACTUADORES_XY232B_XY232B]
+11:22:30   existe: conn=SA_ACTUADORES_XY232B_XY232B ext=KUAJO.Online.XY232B cfg=RSLinx OPC Server tipo=Opcda signal=SA_ACTUADORES:XY232B:HANDLE R-16067 adapter=SA_ACTUADORES
+11:22:30   conexion: SignalMappingConnection[SA_ACTUADORES_XY232C_XY232C]
+11:22:30   existe: conn=SA_ACTUADORES_XY232C_XY232C ext=KUAJO.Online.XY232C cfg=RSLinx OPC Server tipo=Opcda signal=SA_ACTUADORES:XY232C:HANDLE R-16068 adapter=SA_ACTUADORES
+11:22:30   conexion: SignalMappingConnection[SA_ACTUADORES_XY234_XY234]
+11:22:30   existe: conn=SA_ACTUADORES_XY234_XY234 ext=KUAJO.Online.XY234 cfg=RSLinx OPC Server tipo=Opcda signal=SA_ACTUADORES:XY234:HANDLE R-16069 adapter=SA_ACTUADORES
+11:22:30   conexion: SignalMappingConnection[SA_ACTUADORES_XY242A_XY242A]
+11:22:30   existe: conn=SA_ACTUADORES_XY242A_XY242A ext=KUAJO.Online.XY242A cfg=RSLinx OPC Server tipo=Opcda signal=SA_ACTUADORES:XY242A:HANDLE R-16070 adapter=SA_ACTUADORES
+11:22:30   conexion: SignalMappingConnection[SA_ACTUADORES_XY242B_XY242B]
+11:22:30   existe: conn=SA_ACTUADORES_XY242B_XY242B ext=KUAJO.Online.XY242B cfg=RSLinx OPC Server tipo=Opcda signal=SA_ACTUADORES:XY242B:HANDLE R-16071 adapter=SA_ACTUADORES
+11:22:30   conexion: SignalMappingConnection[SA_SENSORES_YS232_YS232]
+11:22:30   existe: conn=SA_SENSORES_YS232_YS232 ext=KUAJO.Online.YS232 cfg=RSLinx OPC Server tipo=Opcda signal=SA_SENSORES:YS232:HANDLE R-16079 adapter=SA_SENSORES
+11:22:30   conexion: SignalMappingConnection[SA_SENSORES_ZSC232_ZSC232]
+11:22:30   existe: conn=SA_SENSORES_ZSC232_ZSC232 ext=KUAJO.Online.ZSC232 cfg=RSLinx OPC Server tipo=Opcda signal=SA_SENSORES:ZSC232:HANDLE R-16080 adapter=SA_SENSORES
+11:22:30   conexion: SignalMappingConnection[SA_SENSORES_YS234A_YS234A]
+11:22:30   existe: conn=SA_SENSORES_YS234A_YS234A ext=KUAJO.Online.YS234A cfg=RSLinx OPC Server tipo=Opcda signal=SA_SENSORES:YS234A:HANDLE R-16081 adapter=SA_SENSORES
+11:22:30   conexion: SignalMappingConnection[SA_SENSORES_YS234B_YS234B]
+11:22:30   existe: conn=SA_SENSORES_YS234B_YS234B ext=KUAJO.Online.YS234B cfg=RSLinx OPC Server tipo=Opcda signal=SA_SENSORES:YS234B:HANDLE R-16082 adapter=SA_SENSORES
+11:22:30   conexion: SignalMappingConnection[SA_SENSORES_YS242A_YS242A]
+11:22:30   existe: conn=SA_SENSORES_YS242A_YS242A ext=KUAJO.Online.YS242A cfg=RSLinx OPC Server tipo=Opcda signal=SA_SENSORES:YS242A:HANDLE R-16083 adapter=SA_SENSORES
+11:22:30   conexion: SignalMappingConnection[SA_SENSORES_YS242B_YS242B]
+11:22:30   existe: conn=SA_SENSORES_YS242B_YS242B ext=KUAJO.Online.YS242B cfg=RSLinx OPC Server tipo=Opcda signal=SA_SENSORES:YS242B:HANDLE R-16084 adapter=SA_SENSORES
+11:22:30   conexion: SignalMappingConnection[SA_PULMON_LV226_LV226]
+11:22:30   existe: conn=SA_PULMON_LV226_LV226 ext=KUAJO.Online.LV226 cfg=RSLinx OPC Server tipo=Opcda signal=SA_PULMON:LV226:HANDLE R-16088 adapter=SA_PULMON
+11:22:30   conexion: SignalMappingConnection[SA_PULMON_XV232_XV232]
+11:22:30   existe: conn=SA_PULMON_XV232_XV232 ext=KUAJO.Online.XV232 cfg=RSLinx OPC Server tipo=Opcda signal=SA_PULMON:XV232:HANDLE R-16089 adapter=SA_PULMON
+11:22:30   conexion: SignalMappingConnection[SA_PULMON_LT226_LT226]
+11:22:30   existe: conn=SA_PULMON_LT226_LT226 ext=KUAJO.Online.LT226 cfg=RSLinx OPC Server tipo=Opcda signal=SA_PULMON:LT226:HANDLE R-16090 adapter=SA_PULMON
+11:22:30   conexion: SignalMappingConnection[SA_SIM_SIM_WNOM_SIM_WNOM]
+11:22:30   existe: conn=SA_SIM_SIM_WNOM_SIM_WNOM ext=KUAJO.Online.SIM_WNOM cfg=RSLinx OPC Server tipo=Opcda signal=SA_SIM:SIM_WNOM:HANDLE R-16094 adapter=SA_SIM
+11:22:30   conexion: SignalMappingConnection[SA_SIM_SIM_WERR_SIM_WERR]
+11:22:30   existe: conn=SA_SIM_SIM_WERR_SIM_WERR ext=KUAJO.Online.SIM_WERR cfg=RSLinx OPC Server tipo=Opcda signal=SA_SIM:SIM_WERR:HANDLE R-16095 adapter=SA_SIM
+11:22:30   conexion: SignalMappingConnection[SA_SIM_SIM_TT_SIM_TT]
+11:22:30   existe: conn=SA_SIM_SIM_TT_SIM_TT ext=KUAJO.Online.SIM_TT cfg=RSLinx OPC Server tipo=Opcda signal=SA_SIM:SIM_TT:HANDLE R-16096 adapter=SA_SIM
+11:22:30   conexion: SignalMappingConnection[SA_SIM_WT234_WT234]
+11:22:30   existe: conn=SA_SIM_WT234_WT234 ext=KUAJO.Online.WT234 cfg=RSLinx OPC Server tipo=Opcda signal=SA_SIM:WT234:HANDLE R-16097 adapter=SA_SIM
+11:22:30   conexion: SignalMappingConnection[SA_SIM_TT226_TT226]
+11:22:30   existe: conn=SA_SIM_TT226_TT226 ext=KUAJO.Online.TT226 cfg=RSLinx OPC Server tipo=Opcda signal=SA_SIM:TT226:HANDLE R-16098 adapter=SA_SIM
+11:22:30   conexion: SignalMappingConnection[SA_BOTELLAS_M233_M233]
+11:22:30   existe: conn=SA_BOTELLAS_M233_M233 ext=KUAJO.Online.M233 cfg=RSLinx OPC Server tipo=Opcda signal=SA_BOTELLAS:M233:HANDLE R-18595 adapter=SA_BOTELLAS
+11:22:30   conexion: SignalMappingConnection[SA_BOTELLAS_XY233A_XY233A]
+11:22:30   existe: conn=SA_BOTELLAS_XY233A_XY233A ext=KUAJO.Online.XY233A cfg=RSLinx OPC Server tipo=Opcda signal=SA_BOTELLAS:XY233A:HANDLE R-18596 adapter=SA_BOTELLAS
+11:22:30   conexion: SignalMappingConnection[SA_BOTELLAS_XY233B_XY233B]
+11:22:30   existe: conn=SA_BOTELLAS_XY233B_XY233B ext=KUAJO.Online.XY233B cfg=RSLinx OPC Server tipo=Opcda signal=SA_BOTELLAS:XY233B:HANDLE R-18597 adapter=SA_BOTELLAS
+11:22:30   conexion: SignalMappingConnection[SA_BOTELLAS_XY234B_XY234B]
+11:22:30   existe: conn=SA_BOTELLAS_XY234B_XY234B ext=KUAJO.Online.XY234B cfg=RSLinx OPC Server tipo=Opcda signal=SA_BOTELLAS:XY234B:HANDLE R-18598 adapter=SA_BOTELLAS
+11:22:30   conexion: SignalMappingConnection[SA_BOTELLAS_XY242C_XY242C]
+11:22:30   existe: conn=SA_BOTELLAS_XY242C_XY242C ext=KUAJO.Online.XY242C cfg=RSLinx OPC Server tipo=Opcda signal=SA_BOTELLAS:XY242C:HANDLE R-18599 adapter=SA_BOTELLAS
+11:22:30   conexion: SignalMappingConnection[SA_SENSORES_BOT_YS233_YS233]
+11:22:30   existe: conn=SA_SENSORES_BOT_YS233_YS233 ext=KUAJO.Online.YS233 cfg=RSLinx OPC Server tipo=Opcda signal=SA_SENSORES_BOT:YS233:HANDLE R-18605 adapter=SA_SENSORES_BOT
+11:22:30   conexion: SignalMappingConnection[SA_SENSORES_BOT_YS234C_YS234C]
+11:22:30   existe: conn=SA_SENSORES_BOT_YS234C_YS234C ext=KUAJO.Online.YS234C cfg=RSLinx OPC Server tipo=Opcda signal=SA_SENSORES_BOT:YS234C:HANDLE R-18606 adapter=SA_SENSORES_BOT
+11:22:30   conexion: SignalMappingConnection[SA_SENSORES_BOT_YS234D_YS234D]
+11:22:30   existe: conn=SA_SENSORES_BOT_YS234D_YS234D ext=KUAJO.Online.YS234D cfg=RSLinx OPC Server tipo=Opcda signal=SA_SENSORES_BOT:YS234D:HANDLE R-18607 adapter=SA_SENSORES_BOT
+11:22:30   conexion: SignalMappingConnection[SA_SENSORES_BOT_YS242C_YS242C]
+11:22:30   existe: conn=SA_SENSORES_BOT_YS242C_YS242C ext=KUAJO.Online.YS242C cfg=RSLinx OPC Server tipo=Opcda signal=SA_SENSORES_BOT:YS242C:HANDLE R-18608 adapter=SA_SENSORES_BOT
+11:22:30   conexion: SignalMappingConnection[SA_PALETIZADO_M241_M241]
+11:22:30   existe: conn=SA_PALETIZADO_M241_M241 ext=KUAJO.Online.M241 cfg=RSLinx OPC Server tipo=Opcda signal=SA_PALETIZADO:M241:HANDLE R-18613 adapter=SA_PALETIZADO
+11:22:30   conexion: SignalMappingConnection[SA_PALETIZADO_XY241_XY241]
+11:22:30   existe: conn=SA_PALETIZADO_XY241_XY241 ext=KUAJO.Online.XY241 cfg=RSLinx OPC Server tipo=Opcda signal=SA_PALETIZADO:XY241:HANDLE R-18614 adapter=SA_PALETIZADO
+11:22:30   conexion: SignalMappingConnection[SA_PALETIZADO_YS241_YS241]
+11:22:30   existe: conn=SA_PALETIZADO_YS241_YS241 ext=KUAJO.Online.YS241 cfg=RSLinx OPC Server tipo=Opcda signal=SA_PALETIZADO:YS241:HANDLE R-18615 adapter=SA_PALETIZADO
+11:22:30 formato externo: KUAJO.Online.{0}  configuracion: RSLinx OPC Server
+11:22:30 conexiones borradas 34
+11:22:30 FIN etapa D0

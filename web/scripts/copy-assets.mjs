@@ -16,21 +16,6 @@ const destinos = {
 };
 Object.values(destinos).forEach((d) => mkdirSync(d, { recursive: true }));
 
-// Índice de todos los archivos del repositorio (sin la página, git, dependencias ni la carpeta de marca,
-// que repite nombres a propósito: svg/ y svg_editable/ tienen los mismos logos)
-const omitir = new Set(['web', '.git', '.github', 'node_modules', 'capturas', '.claude', 'Marca_Kuajo']);
-const indice = new Map();
-const recorrer = (dir) => {
-  for (const f of readdirSync(dir, { withFileTypes: true })) {
-    if (omitir.has(f.name) || f.name.startsWith('~$')) continue;
-    const p = path.join(dir, f.name);
-    if (f.isDirectory()) recorrer(p);
-    else if (indice.has(f.name)) throw new Error(`Archivo duplicado en el repositorio: ${f.name}\n  ${indice.get(f.name)}\n  ${p}`);
-    else indice.set(f.name, p);
-  }
-};
-recorrer(repo);
-
 const descargas = [
   'Informe_Kuajo_APM_2026-2_Linea1_Yogures.pdf',
   'Planeacion_PM4R_Kuajo_Pomar.xlsx',
@@ -40,6 +25,25 @@ const descargas = [
   'sim.py',
 ];
 const figuras = /^(Fig_\d+\.\d+[ab]?_.+|VSM_(Actual|Futuro)_Yogures_Kuajo)\.(png|svg|pdf)$/;
+
+// Índice de los archivos que usa la página (sin la página, git, dependencias ni la carpeta de marca,
+// que repite nombres a propósito: svg/ y svg_editable/ tienen los mismos logos)
+const omitir = new Set(['web', '.git', '.github', 'node_modules', 'capturas', '.claude', 'Marca_Kuajo']);
+const indice = new Map();
+const recorrer = (dir) => {
+  for (const f of readdirSync(dir, { withFileTypes: true })) {
+    if (omitir.has(f.name) || f.name.startsWith('~$')) continue;
+    const p = path.join(dir, f.name);
+    if (f.isDirectory()) {
+      recorrer(p);
+      continue;
+    }
+    if (!descargas.includes(f.name) && !figuras.test(f.name)) continue;
+    if (indice.has(f.name)) throw new Error(`Archivo duplicado en el repositorio: ${f.name}\n  ${indice.get(f.name)}\n  ${p}`);
+    indice.set(f.name, p);
+  }
+};
+recorrer(repo);
 
 let copiados = 0, iguales = 0;
 const copiar = (nombre, carpeta) => {
