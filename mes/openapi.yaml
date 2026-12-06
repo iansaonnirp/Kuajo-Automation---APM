@@ -1,0 +1,169 @@
+openapi: 3.1.0
+info:
+  title: Kuajo MES
+  version: 1.0.0
+servers:
+  - url: /api/v1
+security:
+  - session: []
+paths:
+  /health:
+    get:
+      summary: Identificar el entorno y versión del MES
+      security: []
+      responses:
+        '200': { description: Servicio y modo disponibles }
+  /login:
+    post:
+      summary: Crear una sesión local
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [username, password]
+              properties:
+                username: { type: string, minLength: 1, maxLength: 80 }
+                password: { type: string, minLength: 1, maxLength: 200 }
+      responses:
+        '200': { description: Perfil y cookie de sesión }
+        '401': { description: Credenciales incorrectas }
+        '429': { description: Límite temporal de intentos }
+  /logout:
+    post:
+      summary: Invalidar la sesión
+      responses:
+        '200': { description: Sesión invalidada }
+  /session:
+    get:
+      summary: Leer el perfil y sus permisos
+      responses:
+        '200': { description: Perfil de operación }
+        '401': { description: Sesión ausente o vencida }
+  /snapshot:
+    get:
+      summary: Consultar órdenes, estaciones, indicadores, lotes y verificaciones
+      responses:
+        '200': { description: Estado de los módulos accesibles para el perfil }
+        '401': { description: Sesión ausente o vencida }
+  /events:
+    get:
+      summary: Recibir eventos SSE de actualización
+      responses:
+        '200':
+          description: Flujo de eventos refresh
+          content:
+            text/event-stream:
+              schema: { type: string }
+  /orders:
+    post:
+      summary: Crear una orden manual por supervisión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [recipe, target]
+              properties:
+                recipe: { type: string, examples: [Y1] }
+                target: { type: integer, minimum: 1, maximum: 1000000 }
+      responses:
+        '201': { description: Identificador de la orden creada }
+        '403': { description: Acción fuera del rol }
+  /orders/{id}/{action}:
+    post:
+      summary: Ejecutar una actuación sobre una orden
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, pattern: '^OP-[A-F0-9]{8}$' } }
+        - name: action
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [release, start, hold, resume, complete, abort, close, reason, consume, count, inspect, disposition]
+      requestBody:
+        required: true
+        description: Actuaciones sin datos usan {}. Pausa y aborto requieren motivo.
+        content:
+          application/json:
+            schema: { type: object }
+            examples:
+              hold: { value: { note: Ajuste del cabezal } }
+              reason: { value: { stop: 6274350a-4861-4cc2-a0fd-91ed250cf9e6, note: Ajuste de sellado } }
+              consume: { value: { lot: MP-LECHE-021, quantity: 12.5 } }
+              count: { value: { good: 11, scrap: 1, note: Corrección por inspección } }
+              inspect: { value: { point: weight, value: 151.2 } }
+              disposition: { value: { value: released, note: Controles conformes } }
+      responses:
+        '200': { description: Actuación registrada }
+        '202': { description: Comando de simulación pendiente de confirmación }
+        '403': { description: Acción fuera del rol o del modo }
+        '409': { description: Estado actual incompatible }
+  /integrations/node-red/orders:
+    get:
+      summary: Cola de órdenes liberadas y en ejecución por unidad, con el código de receta del PLC
+      security:
+        - bridge: []
+      responses:
+        '200': { description: 'Lista de {id, unit, recipe, plcRecipe, target, status, batch_state, good, scrap, external_id}' }
+        '403': { description: Perfil inactivo o credenciales inválidas }
+  /integrations/node-red/events:
+    post:
+      summary: Registrar telemetría o un evento de lote observado en el PLC (modo observación)
+      security:
+        - bridge: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  description: Telemetría. good y scrap son acumulados del lote en curso y van juntos.
+                  additionalProperties: false
+                  required: [v, id, type, at, unit, status]
+                  properties:
+                    v: { const: 1 }
+                    id: { type: string, pattern: '^[a-zA-Z0-9_.:-]{1,90}$' }
+                    type: { const: telemetry }
+                    at: { type: integer, description: Marca UTC Unix en milisegundos }
+                    unit: { type: string, examples: [U-232] }
+                    status: { enum: [available, running, setup, down] }
+                    order: { type: string, description: Opcional; sin ella se usa el lote en ejecución de la unidad }
+                    good: { type: integer, minimum: 0 }
+                    scrap: { type: integer, minimum: 0 }
+                    temperature: { type: number, minimum: -100, maximum: 300 }
+                    ph: { type: number, minimum: 0, maximum: 14 }
+                    weight: { type: number, minimum: 0, maximum: 1000000 }
+                    alarm: { type: string, minLength: 1, maxLength: 160 }
+                - type: object
+                  description: Evento de lote observado en el PLC.
+                  additionalProperties: false
+                  required: [v, id, type, at, unit, event]
+                  properties:
+                    v: { const: 1 }
+                    id: { type: string, pattern: '^[a-zA-Z0-9_.:-]{1,90}$' }
+                    type: { const: batch }
+                    at: { type: integer }
+                    unit: { type: string, examples: [U-233] }
+                    event: { enum: [started, held, resumed, completed, aborted] }
+                    order: { type: string }
+                    recipe: { type: string, examples: [Y3], description: Receta cargada en el PLC (Y + Receta.Codigo) }
+                    target: { type: integer, minimum: 1, description: Tamaño del lote del PLC para órdenes no planificadas }
+                    reason: { type: string, maxLength: 160 }
+                    good: { type: integer, minimum: 0 }
+                    scrap: { type: integer, minimum: 0 }
+      responses:
+        '200': { description: Observación aceptada, duplicada o anterior al último estado }
+        '403': { description: Perfil inactivo, credenciales inválidas o tipo de mensaje no admitido }
+        '409': { description: El evento de lote no corresponde al estado de la unidad u orden }
+        '422': { description: Unidad desconocida, receta incompatible, contador que retrocede o marca fuera de ventana }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: kuajo_session }
+    bridge: { type: http, scheme: bearer }
