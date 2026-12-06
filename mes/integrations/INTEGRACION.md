@@ -45,6 +45,8 @@ Tópico MQTT (opcional) `kuajo/mes/v1/<telemetry|batch>/<unidad>`; envío HTTP `
 
 `at` es la hora UTC en ms del equipo (el MES acepta 30 s de atraso). `id` debe ser único por mensaje (se deduplica).
 
+El nodo Function en `traductor-plc-mes.js` acepta tags de P1 y el JSON `kuajo/l1/v3/plc/estado` validado por P3. Al cerrar un lote usa los contadores de la misma lectura que marca el cierre. El flujo `node-red-observer.json` reenvía por HTTPS los tipos `telemetry` y `batch`. Para el ensayo conserva el orden de los eventos y reutiliza el ID al reenviar un mensaje.
+
 ## 4. Comandos de planta (HMI/SCADA → PLC)
 
 | Tag | Efecto |
@@ -78,3 +80,5 @@ Contrato en `erp/integrations/MES.md`. La cantidad de la orden del ERP debe ser 
 `powershell -ExecutionPolicy Bypass -File mes\integrations\iniciar-laboratorio.ps1` abre ERP (integración, datos demo) y MES (observación conectado al ERP). Node-RED envía los mensajes a `http://127.0.0.1:4310/api/v1/integrations/node-red/events` con el `MES_BRIDGE_TOKEN` que muestra el script. El contrato completo de señales y tópicos está en `Contrato_Senales_Topicos_Kuajo_L1.pdf`.
 
 Recorrido: ERP planeador → crear y liberar orden Y1 (12 u) → aparece liberada en el MES → `Ensayo`=1 o cargar Y1 en el PLC → el MES la pone en ejecución y cuenta → al terminar, Calidad registra controles y disposición → Supervisor cierra → el ERP recibe consumos, avance y cierre, ingresa el lote de producto terminado y calcula el costo real.
+
+Con P3 en otro PC, inicia el MES en modo `observer` con `MES_HOST` en la IP de red, `MES_ORIGIN` con la URL HTTPS externa, `MES_TLS_CERT` y `MES_TLS_KEY` con un certificado válido para ese origen y `MES_BRIDGE_TOKEN` dedicado. Configura ese mismo token y la URL HTTPS del endpoint en P3. El ERP puede seguir escuchando en `127.0.0.1:4320`.
