@@ -1,0 +1,22 @@
+.erp .brand-product {color:#e1dfa7}
+.erp .mode {background:#f1ebd7;border-color:#e4d8b3}
+.erp .intro-panel {display:grid;gap:.9rem;padding:1.2rem}
+.erp .summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.erp .summary a,.erp .summary button {text-align:left}
+.erp .flow-card {padding:1rem 1.15rem;border-top:3px solid #c8d94a}
+.erp .flow-card p {color:var(--muted);font-size:.85rem;margin-bottom:.75rem}
+.erp .section-head .actions {justify-content:flex-end}
+.erp .form-stack {display:grid;gap:.6rem}
+.erp .form-stack details {border-top:1px solid var(--rule);padding:.7rem 1.15rem}
+.erp summary {cursor:pointer;color:var(--suero);font-weight:650}
+.erp details .inline-form {padding:.8rem 0}
+.erp .detail-body dl {display:grid;grid-template-columns:max-content 1fr;gap:.45rem 1rem;margin:0;font-size:.9rem}
+.erp dd {margin:0;font-weight:650}
+.erp .spaced {margin-top:1rem}
+.erp .warn {color:#774800;font-weight:650}
+.erp .negative {color:#9a2828}
+.erp .finance-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.erp .audit-cell {max-width:29rem;overflow-wrap:anywhere;white-space:normal}
+.erp .wide {flex:1 1 380px!important}
+.erp .wide input {width:100%}
+@media(max-width:800px){.erp .summary,.erp .finance-grid {grid-template-columns:1fr}}
