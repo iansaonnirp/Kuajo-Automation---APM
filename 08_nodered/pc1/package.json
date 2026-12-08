@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@flowfuse/node-red-dashboard": "^1.33.0",
+    "aedes": "^0.51.3",
+    "mqtt": "5.15.0"
+  }
+}

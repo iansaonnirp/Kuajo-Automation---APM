@@ -10,3 +10,9 @@
 *.jpeg binary
 *.webp binary
 *.woff2 binary
+
+# Piezas de NX y proyectos de Rockwell
+*.[pP][rR][tT] binary
+*.[aA][cC][dD] binary
+08_nodered/pc1/*.exe binary
+08_nodered/pc1/*.cmd text eol=crlf

@@ -25,14 +25,14 @@ Empieza con **V2** para verificar la instalación con el lote Y1 de 12 vasos y 2
 1. Abre el **Chassis Monitor** de Logix Emulate y localiza o agrega el controlador emulado en una ranura libre. En el portátil original, el respaldo utilizó la **ranura 2**.
 2. En RSLinx Classic, abre **Communications → Configure Drivers** y comprueba el driver del backplane virtual. En **RSWho**, verifica que el emulador aparezca en la ranura elegida.
 3. Abre el `.ACD` de la versión elegida en Logix Designer. Selecciona el controlador virtual en **Who Active**, descarga el proyecto a ese emulador y pásalo a `RUN`. Comprueba que puedes observar `M232`, `YS232` y `LT226` en línea.
-4. En **DDE/OPC → Topic Configuration**, crea o corrige el tópico `KUAJO`. Selecciona el emulador y su ranura en la fuente de datos. El tópico apunta al controlador de **tu** máquina.
+4. En **DDE/OPC → Topic Configuration**, crea o corrige el tópico `KUAJO` para V2 o `KUAJO3` para V3. Selecciona el emulador y su ranura en la fuente de datos. El tópico apunta al controlador de **tu** máquina.
 
 ## 4. Abrir NX y comprobar el intercambio
 
 1. Abre el `.prt` de la misma versión y entra a **Mechatronics Concept Designer**. Comprueba que se carguen las referencias del ensamble. Selecciona **OPC DA** y **RSLinx OPC Server** en la configuración de señales externas.
-2. Comprueba que los ítems apunten al tópico `KUAJO`. Busca `M232` y `YS232` con el navegador OPC. En NX se registraron rutas como `KUAJO.Online.M232` y, en el cliente RSLinx, el ítem puede mostrarse como `[KUAJO]M232`.
+2. Comprueba que los ítems apunten al tópico de la versión elegida. Busca `M232` y `YS232` con el navegador OPC. En NX se registraron rutas como `KUAJO.Online.M232` y, en el cliente RSLinx, el ítem puede mostrarse como `[KUAJO]M232`.
 3. Pon a correr la simulación MCD y observa el intercambio en línea. `M232` es una orden **PLC → NX** y `YS232` es una confirmación **NX → PLC**. Si algún dato no cambia, verifica el tópico, la ranura, la calidad OPC y la dirección del mapeo.
-4. **V2:** comprueba las **22 conexiones** guardadas. **V3:** antes de correr el lote, verifica las **34 conexiones** con las tablas de la [guía V3](Guia_Implementacion_Kuajo_V3.pdf), páginas 4–5. El [último log de mapeo](06_gemelo_nx/log_D0.txt) registra su borrado. Si la lista aparece vacía, agrega los ítems de las tablas en el sentido indicado y guarda el ensamble de prueba.
+4. **V2:** comprueba las **22 conexiones** guardadas. **V3:** el ensamble publicado incluye el mapeo OPC DA de **34 señales** para KUAJO3. Verifica la calidad de las lecturas en el diagnóstico de PC1 y consulta las tablas de la [guía V3](Guia_Implementacion_Kuajo_V3.pdf), páginas 4–5, si necesitas revisar el sentido de cada enlace.
 
 ## 5. Correr un lote Y1
 
@@ -42,3 +42,7 @@ Empieza con **V2** para verificar la instalación con el lote Y1 de 12 vasos y 2
 4. Cuando `LoteCerrado=1`, registra `N_Buenos=12` y la salida de **dos cajas**. Para terminar, activa `HMI_Stop`. Usa `HMI_LoteAck` después de registrar el resultado para liberar el lote cerrado.
 
 **Si se detiene en una etapa:** anota la versión, la ranura del emulador, el bit activo de `G1`, el tag esperado y su valor real, y comparte una captura de NX y Logix en la misma toma. Para integrar RobotStudio y Node-RED en los tres portátiles, sigue la [guía V3](Guia_Implementacion_Kuajo_V3.pdf).
+
+## 6. Arrancar Node-RED en PC1
+
+Sigue el [arranque de PC1](08_nodered/pc1/README.md) para ejecutar el flujo, consultar el debug Estado PLC y aplicar los temporizadores acelerados al emulador.

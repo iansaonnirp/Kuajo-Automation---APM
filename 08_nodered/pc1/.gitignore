@@ -1,0 +1,6 @@
+node_modules/
+runtime-nx/
+broker-p3.json
+*.log
+.env
+.env.*

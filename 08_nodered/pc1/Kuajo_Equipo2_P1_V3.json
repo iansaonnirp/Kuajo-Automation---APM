@@ -1,0 +1,394 @@
+[
+  {
+    "id": "kuajo-pc1-v3",
+    "type": "tab",
+    "label": "Kuajo · PC1 · RSLinx y NX V3",
+    "disabled": false,
+    "info": "Lee OPC DA mediante el puente x86. PLC y NX conservan sus propios escritores. El SCADA usa los tópicos V3. Abre /kuajo/pc1/estado para ver calidad y detalle de las 34 señales NX."
+  },
+  {
+    "id": "kuajo-pc1-broker",
+    "type": "mqtt-broker",
+    "name": "Broker del banco Kuajo",
+    "broker": "${KUAJO_MQTT_HOST}",
+    "port": "${KUAJO_MQTT_PORT}",
+    "clientid": "KuajoE2P1V3",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "30",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "closeTopic": "kuajo/l1/v3/p1/online",
+    "closePayload": "false",
+    "closeQos": "1",
+    "closeRetain": "true",
+    "willTopic": "kuajo/l1/v3/p1/online",
+    "willPayload": "false",
+    "willQos": "1",
+    "willRetain": "true"
+  },
+  {
+    "id": "kuajo-p1-refresh",
+    "z": "kuajo-pc1-v3",
+    "type": "inject",
+    "name": "Sondear OPC DA · 200 ms",
+    "x": 190,
+    "y": 100,
+    "props": [
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "leer",
+    "payload": "",
+    "payloadType": "date",
+    "repeat": "0.2",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "0.5",
+    "wires": [
+      [
+        "kuajo-p1-core"
+      ]
+    ]
+  },
+  {
+    "id": "kuajo-p1-sub-0",
+    "z": "kuajo-pc1-v3",
+    "type": "mqtt in",
+    "name": "plc/cmd",
+    "x": 155,
+    "y": 160,
+    "topic": "kuajo/l1/v3/plc/cmd",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "kuajo-pc1-broker",
+    "nl": false,
+    "rap": true,
+    "rh": 2,
+    "wires": [
+      [
+        "kuajo-p1-core"
+      ]
+    ]
+  },
+  {
+    "id": "kuajo-p1-sub-1",
+    "z": "kuajo-pc1-v3",
+    "type": "mqtt in",
+    "name": "plc/lote",
+    "x": 155,
+    "y": 210,
+    "topic": "kuajo/l1/v3/plc/lote",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "kuajo-pc1-broker",
+    "nl": false,
+    "rap": true,
+    "rh": 2,
+    "wires": [
+      [
+        "kuajo-p1-core"
+      ]
+    ]
+  },
+  {
+    "id": "kuajo-p1-sub-2",
+    "z": "kuajo-pc1-v3",
+    "type": "mqtt in",
+    "name": "plc/sim",
+    "x": 155,
+    "y": 260,
+    "topic": "kuajo/l1/v3/plc/sim",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "kuajo-pc1-broker",
+    "nl": false,
+    "rap": true,
+    "rh": 2,
+    "wires": [
+      [
+        "kuajo-p1-core"
+      ]
+    ]
+  },
+  {
+    "id": "kuajo-p1-sub-3",
+    "z": "kuajo-pc1-v3",
+    "type": "mqtt in",
+    "name": "plc/loteack",
+    "x": 155,
+    "y": 310,
+    "topic": "kuajo/l1/v3/plc/loteack",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "kuajo-pc1-broker",
+    "nl": false,
+    "rap": true,
+    "rh": 2,
+    "wires": [
+      [
+        "kuajo-p1-core"
+      ]
+    ]
+  },
+  {
+    "id": "kuajo-p1-sub-4",
+    "z": "kuajo-pc1-v3",
+    "type": "mqtt in",
+    "name": "robot/hs",
+    "x": 155,
+    "y": 360,
+    "topic": "kuajo/l1/v3/robot/hs",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "kuajo-pc1-broker",
+    "nl": false,
+    "rap": true,
+    "rh": 2,
+    "wires": [
+      [
+        "kuajo-p1-core"
+      ]
+    ]
+  },
+  {
+    "id": "kuajo-p1-core",
+    "z": "kuajo-pc1-v3",
+    "type": "function",
+    "name": "Validar, leer y escribir en Logix Emulate",
+    "x": 475,
+    "y": 180,
+    "func": "const sensors = [\"YS232\",\"ZSC232\",\"YS234A\",\"YS234B\",\"YS242A\",\"YS242B\",\"LT226\",\"TT226\",\"WT234\",\"YS233\",\"YS234C\",\"YS234D\",\"YS242C\",\"YS241\"];\nconst outputs = [\"M232\",\"M242\",\"XY232A\",\"XY232B\",\"XY232C\",\"XY234\",\"XY242A\",\"XY242B\",\"LV226\",\"XV232\",\"M233\",\"XY233A\",\"XY233B\",\"XY234B\",\"XY242C\",\"M241\",\"XY241\",\"SIM_WNOM\",\"SIM_WERR\",\"SIM_TT\"];\nconst required = {\"YS232\":\"BOOL\",\"ZSC232\":\"BOOL\",\"YS234A\":\"BOOL\",\"YS234B\":\"BOOL\",\"YS242A\":\"BOOL\",\"YS242B\":\"BOOL\",\"LT226\":\"REAL\",\"TT226\":\"REAL\",\"WT234\":\"REAL\",\"YS233\":\"BOOL\",\"YS234C\":\"BOOL\",\"YS234D\":\"BOOL\",\"YS242C\":\"BOOL\",\"YS241\":\"BOOL\",\"M232\":\"BOOL\",\"M242\":\"BOOL\",\"XY232A\":\"BOOL\",\"XY232B\":\"BOOL\",\"XY232C\":\"BOOL\",\"XY234\":\"BOOL\",\"XY242A\":\"BOOL\",\"XY242B\":\"BOOL\",\"LV226\":\"BOOL\",\"XV232\":\"BOOL\",\"M233\":\"BOOL\",\"XY233A\":\"BOOL\",\"XY233B\":\"BOOL\",\"XY234B\":\"BOOL\",\"XY242C\":\"BOOL\",\"M241\":\"BOOL\",\"XY241\":\"BOOL\",\"SIM_WNOM\":\"REAL\",\"SIM_WERR\":\"REAL\",\"SIM_TT\":\"REAL\",\"Marcha\":\"BOOL\",\"X30\":\"BOOL\",\"X31\":\"BOOL\",\"X20\":\"BOOL\",\"X21\":\"BOOL\",\"C0\":\"BOOL\",\"LineaBot\":\"BOOL\",\"SimRobot\":\"BOOL\",\"LoteListo\":\"BOOL\",\"LoteCerrado\":\"BOOL\",\"PesoOK\":\"BOOL\",\"FallaActiva\":\"BOOL\",\"Falla_TT\":\"BOOL\",\"Falla_Robot\":\"BOOL\",\"Alm_Rechazos\":\"BOOL\",\"Alm_LTBaja\":\"BOOL\",\"Alm_Discrepancia\":\"BOOL\",\"RB_Marcha\":\"BOOL\",\"RB_SolPick\":\"BOOL\",\"RB_PickOk\":\"BOOL\",\"RB_CajaLlena\":\"BOOL\",\"HMI_Start\":\"BOOL\",\"HMI_Stop\":\"BOOL\",\"HMI_Reset\":\"BOOL\",\"HMI_Ack\":\"BOOL\",\"HMI_CargarLote\":\"BOOL\",\"HMI_LoteAck\":\"BOOL\",\"HMI_FallaPeso\":\"BOOL\",\"HMI_FallaTT\":\"BOOL\",\"G1\":\"DINT\",\"RB_Receta\":\"DINT\",\"Lote_Num\":\"DINT\",\"N_Caja\":\"DINT\",\"N_Lote\":\"DINT\",\"N_Buenos\":\"DINT\",\"N_Rech\":\"DINT\",\"N_RechSeg\":\"DINT\",\"N_CajasPallet\":\"DINT\",\"N_CajasTotal\":\"DINT\",\"N_Pallets\":\"DINT\",\"CajasPorPallet\":\"DINT\",\"Ensayo\":\"DINT\",\"Ensayo_N\":\"DINT\",\"HMI_Receta\":\"DINT\",\"Receta.Codigo\":\"DINT\",\"Receta.VasosCaja\":\"DINT\",\"Receta.VasosLote\":\"DINT\",\"Receta.TLlenado_ms\":\"DINT\",\"W_Medido\":\"REAL\",\"Receta.PesoNom\":\"REAL\",\"Receta.PesoMin\":\"REAL\",\"Receta.PesoMax\":\"REAL\",\"Receta.TMax\":\"REAL\",\"Receta.TNormal\":\"REAL\"};\nconst prefix = 'kuajo/l1/v3/';\nconst epoch = context.get('epoch');\nconst opc = global.get('kuajoOpc');\nconst topic = env.get('KUAJO_OPC_TOPIC') || 'KUAJO3';\nconst now = Date.now();\nconst packet = (suffix, body, qos = 1, retain = false) =>\n    ({ topic: prefix + suffix, payload: JSON.stringify(body), qos, retain });\n\nfunction report(suffix, id, accepted, reason) {\n    const result = { id, ts: Date.now(), aceptado: accepted, motivo: reason };\n    flow.set('ordenes', [...(flow.get('ordenes') || []).slice(-29), result]);\n    node.send([packet(suffix + '/resp', result), { payload: result }]);\n}\n\nfunction makeState(v, ts) {\n    const bits = v.G1 & 4095;\n    const stage = bits && !(bits & (bits - 1)) ? Math.log2(bits) : null;\n    const previousRequest = context.get('lastPick') === true;\n    let pickId = context.get('pickId') || 0;\n    if (v.RB_SolPick && !previousRequest) {\n        pickId++;\n        context.set('pickId', pickId);\n    }\n    context.set('lastPick', v.RB_SolPick);\n    const pending = flow.get('lotePendiente', 'disk');\n    let identity = flow.get('loteConfirmado', 'disk');\n    if (pending && v.LoteListo && v.Lote_Num !== pending.previous && v.RB_Receta === pending.receta) {\n        identity = { id: pending.lote_id, number: v.Lote_Num, receta: pending.receta };\n        flow.set('loteConfirmado', identity, 'disk');\n        flow.set('lotePendiente', undefined, 'disk');\n        report('plc/lote', pending.id, true, 'Lote confirmado por el PLC');\n    } else if (pending && ts - pending.ts > 4000) {\n        flow.set('lotePendiente', undefined, 'disk');\n        report('plc/lote', pending.id, false, 'El PLC no confirmó el cambio de lote');\n    }\n    const lotId = identity?.number === v.Lote_Num && identity?.receta === v.RB_Receta ? identity.id : null;\n    return {\n        ts, epoch, disponible: true, g1: v.G1, etapa: stage,\n        marcha: v.Marcha, congelada: v.X31, linea_bot: v.LineaBot, receta: v.RB_Receta,\n        sim_robot: v.SimRobot, lote_id: lotId, lote_num: v.Lote_Num,\n        lote_listo: v.LoteListo, lote_cerrado: v.LoteCerrado,\n        n_caja: v.N_Caja, n_lote: v.N_Lote, buenos: v.N_Buenos, rechazos: v.N_Rech,\n        nivel_pct: v.LT226, temperatura_c: v.TT226, peso_g: v.W_Medido, peso_vasos_g: v.WT234,\n        salidas: Object.fromEntries(['M232','M233','M242','M241','XY241','LV226','XV232'].map(tag => [tag,v[tag]])),\n        caja_en_posicion: v.YS242B, caja_en_paletizado: v.YS241, cajas_pallet: v.N_CajasPallet,\n        cajas_total: v.N_CajasTotal, pallets: v.N_Pallets, cajas_por_pallet: v.CajasPorPallet,\n        alarmas: { activa: v.FallaActiva, tt_alta: v.Falla_TT, robot: v.Falla_Robot,\n            rechazos: v.Alm_Rechazos, lt_baja: v.Alm_LTBaja, discrepancia: v.Alm_Discrepancia },\n        robot: { pick_id: pickId || null, sol_pick: v.RB_SolPick, pick_ok: v.RB_PickOk, caja_llena: v.RB_CajaLlena }\n    };\n}\n\nif (msg.topic === 'leer') {\n    if (context.get('leyendo') || context.get('escribiendo')) return null;\n    context.set('leyendo', true);\n    try {\n        const sample = await opc({ op: 'read', topic });\n        const ts = Date.now();\n        const values = sample.values || {};\n        const errors = { ...sample.errors };\n        for (const [tag, type] of Object.entries(required)) {\n            const value = values[tag];\n            const valid = type === 'BOOL' ? typeof value === 'boolean' :\n                type === 'DINT' ? Number.isInteger(value) : Number.isFinite(value);\n            if (!valid && !errors[tag]) errors[tag] = sample.error || 'Tipo inválido o sin lectura';\n        }\n        const coherent = sample.ok && Object.keys(errors).length === 0;\n        const s = coherent ? makeState(values, ts) : { ts, epoch, disponible: false };\n        const nx = Object.fromEntries([...sensors, ...outputs].map(tag => [tag, {\n            dirección: sensors.includes(tag) ? 'NX → PLC' : 'PLC → NX',\n            valor: values[tag] ?? null, calidad: errors[tag] ? 'bad' : 'good'\n        }]));\n        const good = Object.values(nx).filter(signal => signal.calidad === 'good').length;\n        const diagnostics = { ts, disponible: s.disponible, tópico_opc: topic, nx_ok: good,\n            nx_total: sensors.length + outputs.length, nx, valores: values, errores: errors, estado: s };\n        flow.set('diagnostico', diagnostics);\n        node.status({ fill: coherent ? 'green' : 'red', shape: coherent ? 'dot' : 'ring',\n            text: `OPC ${topic} · ${good}/${diagnostics.nx_total} tags NX` });\n        const messages = [packet('plc/estado', s, 0), packet('plc/diagnostico', diagnostics, 0)];\n        if (coherent) {\n            messages.push(packet('plc/robot', { ts, epoch, pick_id: s.robot.pick_id,\n                marcha: values.RB_Marcha, receta: s.receta, sol_pick: s.robot.sol_pick }));\n        }\n        if (s.disponible !== context.get('online') || ts - (context.get('lastOnline') || 0) > 3000) {\n            context.set('online', s.disponible);\n            context.set('lastOnline', ts);\n            messages.push(packet('p1/online', s.disponible, 1, true));\n        }\n        if (coherent && values.YS241 !== context.get('sensorSalida')) {\n            context.set('sensorSalida', values.YS241);\n            messages.push({ topic: 'bCajaLista/APM', payload: String(values.YS241), qos: 1, retain: false });\n        }\n        const fingerprint = JSON.stringify({ s: s.disponible, errors });\n        const debug = fingerprint !== context.get('quality') ? { payload: diagnostics } : null;\n        context.set('quality', fingerprint);\n        return [messages, debug];\n    } finally {\n        context.set('leyendo', false);\n    }\n}\n\nconst suffix = msg.topic.slice(prefix.length);\nlet request;\ntry { request = JSON.parse(msg.payload); } catch { return null; }\nif (msg.retain || !Number.isSafeInteger(request?.ts) || request.ts > now + 250 || now - request.ts > 3000) return null;\nconst robot = suffix === 'robot/hs';\nif (!robot && (typeof request.id !== 'string' || !/^[A-Za-z0-9_.-]{1,90}$/.test(request.id))) return null;\nconst id = request.id ?? `${request.epoch}:${request.pick_id}`;\nconst diagnostics = flow.get('diagnostico');\nconst s = diagnostics?.estado;\nconst v = diagnostics?.valores;\nconst failed = reason => { report(suffix, id, false, reason); return null; };\nif (!s?.disponible || now - s.ts > 2000) return robot ? null : failed('Lectura del emulador no disponible');\nif (context.get('escribiendo')) return robot ? null : failed('Escritura en curso; volver a solicitar');\nconst seen = context.get('commands') || {};\nif (!robot && Object.hasOwn(seen, id)) return null;\nlet changes;\nif (suffix === 'plc/cmd') {\n    switch (request.cmd) {\n        case 'START':\n            if (!s.lote_listo || s.lote_cerrado || s.alarmas.activa || s.marcha || !s.lote_id || s.etapa === null)\n                return failed('START requiere lote confirmado, sin falla y en paro');\n            changes = { HMI_Start: true };\n            break;\n        case 'STOP': changes = { HMI_Stop: true }; break;\n        case 'RESET':\n            if (s.marcha) return failed('RESET requiere paro');\n            changes = { HMI_Reset: true };\n            break;\n        case 'ACK': changes = { HMI_Ack: true }; break;\n        default: return failed('Mando desconocido');\n    }\n} else if (suffix === 'plc/lote') {\n    if (s.marcha || s.etapa !== 0 || s.lote_listo || s.lote_cerrado || (v.Ensayo & 1) || flow.get('lotePendiente', 'disk'))\n        return failed('Carga requiere G1.0, línea parada, modo manual y lote libre');\n    if (![1,2,3].includes(request.receta) || typeof request.lote_id !== 'string' ||\n        !/^[A-Za-z0-9_.-]{1,64}$/.test(request.lote_id)) return failed('Receta o ID de lote inválido');\n    changes = { HMI_Receta: request.receta, HMI_CargarLote: true };\n} else if (suffix === 'plc/loteack') {\n    if (!s.lote_cerrado || !s.lote_id || request.lote_id !== s.lote_id || request.lote_num !== s.lote_num)\n        return failed('El acuse debe coincidir con el lote cerrado');\n    changes = { HMI_LoteAck: true };\n} else if (suffix === 'plc/sim') {\n    changes = {};\n    if (request.falla_peso === true) changes.HMI_FallaPeso = true;\n    if (typeof request.falla_tt === 'boolean') changes.HMI_FallaTT = request.falla_tt;\n    if (!Object.keys(changes).length) return failed('Prueba sin campos válidos');\n} else if (robot) {\n    if (s.sim_robot || request.epoch !== epoch || !s.robot.pick_id || request.pick_id !== s.robot.pick_id ||\n        typeof request.pick_ok !== 'boolean' || typeof request.caja_llena !== 'boolean') return null;\n    if (request.pick_ok && !s.robot.sol_pick) return null;\n    if (!request.pick_ok && (request.caja_llena || s.robot.sol_pick)) return null;\n    if (request.pick_ok === s.robot.pick_ok && request.caja_llena === s.robot.caja_llena) return null;\n    changes = request.pick_ok ? { RB_CajaLlena: request.caja_llena, RB_PickOk: true } :\n        { RB_PickOk: false, RB_CajaLlena: false };\n} else return null;\n\nif (!robot) {\n    for (const key of Object.keys(seen)) if (now - seen[key] > 10000) delete seen[key];\n    seen[id] = now;\n    context.set('commands', seen);\n}\ncontext.set('escribiendo', true);\ntry {\n    const sent = await opc({ op: 'write', topic, values: changes });\n    if (!sent.ok) return failed(sent.error || 'Escritura OPC fallida');\n    if (suffix === 'plc/lote') {\n        flow.set('lotePendiente', { ...request, previous: s.lote_num }, 'disk');\n    } else if (!robot) report(suffix, id, true, 'Escritura OPC aceptada. Ver estado observado.');\n    return null;\n} finally {\n    context.set('escribiendo', false);\n}\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "context.set('epoch', Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "kuajo-p1-publish",
+        "contrato1-salida",
+        "kuajo-p1-snapshot-debug"
+      ],
+      [
+        "kuajo-p1-debug"
+      ]
+    ]
+  },
+  {
+    "id": "kuajo-p1-publish",
+    "z": "kuajo-pc1-v3",
+    "type": "mqtt out",
+    "name": "Publicar estado, señales y acuses",
+    "x": 790,
+    "y": 145,
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "kuajo-pc1-broker",
+    "wires": []
+  },
+  {
+    "id": "kuajo-p1-debug",
+    "z": "kuajo-pc1-v3",
+    "type": "debug",
+    "name": "OPC: calidad y señales NX / acuse de órdenes",
+    "x": 830,
+    "y": 220,
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "wires": []
+  },
+  {
+    "id": "kuajo-p1-http",
+    "z": "kuajo-pc1-v3",
+    "type": "http in",
+    "name": "Diagnóstico de PC1",
+    "x": 185,
+    "y": 440,
+    "url": "/kuajo/pc1/estado",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "wires": [
+      [
+        "kuajo-p1-latest"
+      ]
+    ]
+  },
+  {
+    "id": "kuajo-p1-latest",
+    "z": "kuajo-pc1-v3",
+    "type": "function",
+    "name": "Última lectura y órdenes",
+    "x": 455,
+    "y": 440,
+    "func": "const d = flow.get('diagnostico') || { disponible:false, error:'Esperando la primera lectura' };\nmsg.payload = { ...d, vigente: Date.now() - (d.ts || 0) <= 2000, ordenes: flow.get('ordenes') || [] };\nmsg.headers = { 'cache-control':'no-store' };\nreturn msg;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "kuajo-p1-http-out"
+      ]
+    ]
+  },
+  {
+    "id": "kuajo-p1-http-out",
+    "z": "kuajo-pc1-v3",
+    "type": "http response",
+    "name": "Estado JSON",
+    "x": 750,
+    "y": 440,
+    "statusCode": "",
+    "headers": {},
+    "wires": []
+  },
+  {
+    "id": "kuajo-p1-guide",
+    "z": "kuajo-pc1-v3",
+    "type": "comment",
+    "name": "Diagnóstico: http://127.0.0.1:1881/kuajo/pc1/estado",
+    "x": 278,
+    "y": 390,
+    "info": "Cada señal muestra valor, dirección y calidad OPC. Un valor con calidad good no demuestra que NX haya conmutado. Verifica ambas direcciones en el ensamble.",
+    "wires": []
+  },
+  {
+    "id": "contrato1-broker",
+    "type": "mqtt-broker",
+    "name": "P3 · Contrato 1 · MQTT WSS",
+    "broker": "wss://mqtt-dashboard.com:8884/mqtt",
+    "port": "8884",
+    "clientid": "KuajoE2P1Contrato1",
+    "autoConnect": true,
+    "usetls": true,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true
+  },
+  {
+    "id": "contrato1-in",
+    "z": "kuajo-pc1-v3",
+    "type": "mqtt in",
+    "name": "P3 · mandos Contrato 1",
+    "x": 180,
+    "y": 540,
+    "topic": "kuajo/pomar/cajica/linea1/cmd/+",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "contrato1-broker",
+    "nl": false,
+    "rap": true,
+    "rh": 2,
+    "wires": [
+      [
+        "contrato1-entrada"
+      ]
+    ]
+  },
+  {
+    "id": "contrato1-entrada",
+    "z": "kuajo-pc1-v3",
+    "type": "function",
+    "name": "Adaptar mandos y correlacionar acuses",
+    "x": 510,
+    "y": 540,
+    "func": "const prefix = 'kuajo/pomar/cajica/linea1/cmd/';\nconst action = msg.topic.slice(prefix.length);\nconst common = {start:'START', stop:'STOP', reset:'RESET', ack:'ACK'};\nif (msg.retain || (!Object.hasOwn(common,action) && !['cargar-lote','lote-ack'].includes(action))) return null;\nlet x;\ntry { x = JSON.parse(msg.payload); } catch { return null; }\nconst now = Date.now();\nif (x?.v!==1 || !Number.isSafeInteger(x.ts) || Math.abs(now-x.ts)>3000 ||\n    typeof x.id!=='string' || !/^[A-Za-z0-9_.-]{1,90}$/.test(x.id) ||\n    typeof x.usuario!=='string' || !x.usuario.trim() || x.usuario.length>100) return null;\nconst commands = flow.get('contrato1Ordenes') || {};\nfor (const id of Object.keys(commands)) if (now-commands[id].ts>20000) delete commands[id];\nif (Object.hasOwn(commands,x.id)) return null;\nconst status = flow.get('diagnostico')?.estado;\nlet body = {id:x.id, ts:now};\nlet topic;\nif (Object.hasOwn(common,action)) {\n    body.cmd = common[action];\n    topic = 'cmd';\n} else if (action==='cargar-lote' && [1,2,3].includes(x.receta)) {\n    body = {...body, receta:x.receta, lote_id:'L1-'+((status?.lote_num ?? 0)+1)};\n    topic = 'lote';\n} else if (action==='lote-ack' && status?.lote_cerrado && status.lote_id) {\n    body = {...body, lote_id:status.lote_id, lote_num:status.lote_num};\n    topic = 'loteack';\n} else {\n    return [null,{topic:prefix+action+'/resp',qos:0,retain:false,\n        payload:JSON.stringify({v:1,ts:now,id:x.id,aceptado:false,motivo:'Receta o lote inválido'})}];\n}\ncommands[x.id] = {action,ts:now};\nflow.set('contrato1Ordenes',commands);\nreturn [{topic:'kuajo/l1/v3/plc/'+topic,payload:JSON.stringify(body)},null];\n",
+    "outputs": 2,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "kuajo-p1-core"
+      ],
+      [
+        "contrato1-out"
+      ]
+    ]
+  },
+  {
+    "id": "contrato1-salida",
+    "z": "kuajo-pc1-v3",
+    "type": "function",
+    "name": "Publicar telemetría y eventos del Contrato 1",
+    "x": 825,
+    "y": 285,
+    "func": "const prefix = 'kuajo/pomar/cajica/linea1/';\nconst body = JSON.parse(msg.payload);\nconst send = (topic,data,ts=body.ts) => ({\n    topic:prefix+topic, qos:0, retain:false, payload:JSON.stringify({v:1,ts,...data})\n});\nif (msg.topic.endsWith('/resp')) {\n    const order = (flow.get('contrato1Ordenes') || {})[body.id];\n    return order ? send('cmd/'+order.action+'/resp',body) : null;\n}\nif (!msg.topic.endsWith('/plc/diagnostico')) return null;\nconst s=body.estado, v=body.valores, ts=body.ts;\nif (!body.disponible) {\n    if (context.get('quality')==='bad') return null;\n    context.set('quality','bad');\n    return [['estado','lote/actual','u226-pulmon/nivel','u226-pulmon/temperatura'].map(k=>send(k,{calidad:'bad'}))];\n}\nconst recovered=context.get('quality')==='bad';\ncontext.set('quality','good');\nconst before=context.get('last');\nconst lot={lote:s.lote_num,receta:s.receta || null,unidad:s.linea_bot?'U-233':'U-232',\n    buenos:s.buenos,rechazos:s.rechazos,procesadas:s.n_lote,objetivo:v['Receta.VasosLote']};\nconst out=[];\nif (s.lote_listo && !s.lote_cerrado && before && (before.lote_num!==s.lote_num || !before.lote_listo))\n    out.push(send('lote/iniciado',lot));\nif (s.lote_cerrado && (!before?.lote_cerrado || before.lote_num!==s.lote_num))\n    out.push(send('lote/cerrado',lot));\nif (before?.lote_listo && !before.lote_cerrado && !s.lote_listo && before.lote_num===s.lote_num) {\n    out.push(send('lote/abortado',{...lot,motivo:'El PLC liberó el lote antes del cierre'}));\n}\nif (s.rechazos > (before?.rechazos ?? s.rechazos) && before?.lote_num===s.lote_num)\n    out.push(send('u234-inspeccion/rechazo',{lote:s.lote_num,rechazos:s.rechazos}));\nconst specificWeight=s.peso_g>0;\nif (specificWeight) context.set('peso',{valor:s.peso_g,lote:s.lote_num});\nconst recentWeight=context.get('peso');\nconst lastWeightAt=context.get('lastWeightAt') || 0;\ncontext.set('last',s);\nif (recentWeight?.lote===s.lote_num && (specificWeight || ts-lastWeightAt>=4000)) {\n    out.push(send('u234-inspeccion/peso',{valor:recentWeight.valor,unidad:'g',calidad:'good'}));\n    context.set('lastWeightAt',ts);\n}\nconst key=[s.etapa,s.marcha,s.lote_num,s.lote_listo,s.lote_cerrado,s.buenos,s.rechazos,s.cajas_total,v.XV232,v.YS232,v['T_Llenado.DN']].join('/');\nif (!recovered && key===context.get('sampleKey') && ts-(context.get('lastUpdate')||0)<1000) return [out];\ncontext.set('sampleKey',key);\ncontext.set('lastUpdate',ts);\nconst tags=names=>Object.fromEntries(names.split(' ').map(name=>[name,v[name]]));\nconst alarmNames={'falla-tt':'tt_alta','falla-robot':'robot',rechazos:'rechazos','lt-baja':'lt_baja',discrepancia:'discrepancia'};\nconst snapshot={\n    estado:{marcha:s.marcha,falla:s.alarmas.activa,linea:s.linea_bot?'botellas':'vasos',etapa:s.etapa===null?null:'E'+s.etapa},\n    'receta/activa':{codigo:s.receta,pesoNom:v['Receta.PesoNom'],pesoMin:v['Receta.PesoMin'],pesoMax:v['Receta.PesoMax'],tMax:v['Receta.TMax'],vasosLote:lot.objetivo},\n    'lote/actual':{...lot,estado:s.lote_cerrado?'cerrado':s.lote_listo?(s.marcha?'en-curso':'pausado'):'libre'},\n    ensayo:{activo:Boolean(v.Ensayo&1),lotes:v.Ensayo_N},\n    'u226-pulmon/nivel':{valor:s.nivel_pct,unidad:'%',calidad:'good'},\n    'u226-pulmon/temperatura':{valor:s.temperatura_c,unidad:'°C',calidad:'good'},\n    'u226-pulmon/valvula-lv226':{valor:v.LV226},\n    'u232-llenado-vasos/estado':{marcha:v.M232,llenado:{valvula_abierta:v.XV232,vaso_en_posicion:v.YS232,tiempo_programado_ms:v['T_Llenado.PRE'],tiempo_acumulado_ms:v['T_Llenado.ACC'],terminado_por_plc:v['T_Llenado.DN']},actuadores:tags('M232 XY232A XY232B XV232 XY232C XY234 XY242A')},\n    'u232-llenado-vasos/sensores':tags('YS232 ZSC232 YS234A YS234B YS242A'),\n    'u233-llenado-botellas/estado':{marcha:v.M233,actuadores:tags('M233 XY233A XY233B XY234B XY242C')},\n    'u233-llenado-botellas/sensores':tags('YS233 YS234C YS234D YS242C'),\n    'u234-inspeccion/peso-ok':{valor:v.PesoOK},\n    'u242-celda/caja':{unidades:s.n_caja,posicion:s.caja_en_posicion},\n    'u242-celda/robot':{marcha:v.RB_Marcha,solicitud:s.robot.sol_pick,'pick-ok':s.robot.pick_ok,'caja-llena':s.robot.caja_llena},\n    'u241-paletizado/cajas':{total:s.cajas_total,pallet:s.cajas_pallet},\n    'u241-paletizado/pallets':{total:s.pallets},\n    'u241-paletizado/caja-lista':{valor:s.caja_en_paletizado}\n};\nfor (const [alarm,key] of Object.entries(alarmNames)) snapshot['alarmas/'+alarm]={activa:s.alarmas[key]};\nreturn [[...Object.entries(snapshot).map(([topic,data])=>send(topic,data)),...out]];\n",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "contrato1-out"
+      ]
+    ]
+  },
+  {
+    "id": "contrato1-out",
+    "z": "kuajo-pc1-v3",
+    "type": "mqtt out",
+    "name": "P3 · telemetría y acuses",
+    "x": 1130,
+    "y": 285,
+    "topic": "",
+    "qos": "0",
+    "retain": "false",
+    "broker": "contrato1-broker",
+    "wires": []
+  },
+  {
+    "z": "kuajo-pc1-v3",
+    "id": "kuajo-p1-snapshot-debug",
+    "timeout": 0,
+    "initialize": "",
+    "libs": [],
+    "y": 350,
+    "outputs": 1,
+    "name": "Mostrar lectura OPC DA",
+    "type": "function",
+    "wires": [
+      [
+        "kuajo-p1-estado-plc"
+      ]
+    ],
+    "noerr": 0,
+    "func": "if (msg.topic !== 'kuajo/l1/v3/plc/diagnostico') return null;\nconst sample = JSON.parse(msg.payload);\nconst s = sample.estado;\nconst tags = sample.valores;\nconst transition = [s.etapa, s.marcha, s.lote_num, tags.XV232, tags['T_Llenado.DN'], tags.YS232, tags.YS234A].join('/');\nif (transition === context.get('transition') && sample.ts - (context.get('last') || 0) < 1000) return null;\ncontext.set('transition', transition);\ncontext.set('last', sample.ts);\nreturn {\n    topic: 'Estado PLC',\n    payload: {\n        disponible: sample.disponible,\n        senales_nx_validas: sample.nx_ok,\n        senales_nx_totales: sample.nx_total,\n        estado: s,\n        llenado: {\n            vaso_en_posicion: tags.YS232,\n            valvula_abierta: tags.XV232,\n            tiempo_programado_ms: tags['T_Llenado.PRE'],\n            tiempo_acumulado_ms: tags['T_Llenado.ACC'],\n            terminado_por_plc: tags['T_Llenado.DN']\n        },\n        tags,\n        errores_opc: sample.errores,\n        fecha: new Date(sample.ts).toISOString()\n    }\n};",
+    "x": 820,
+    "finalize": ""
+  },
+  {
+    "tosidebar": true,
+    "targetType": "msg",
+    "z": "kuajo-pc1-v3",
+    "y": 350,
+    "id": "kuajo-p1-estado-plc",
+    "wires": [],
+    "active": true,
+    "complete": "payload",
+    "console": false,
+    "statusType": "auto",
+    "statusVal": "",
+    "name": "Estado PLC",
+    "type": "debug",
+    "tostatus": false,
+    "x": 1090
+  }
+]

@@ -542,7 +542,7 @@ Todo el equipo trabajó en esta entrega. Cada módulo tiene dos responsables que
 
 ## Entregables y enlaces
 
-Para abrir y probar la simulación NX–PLC en otro computador, sigue la [guía de arranque](GUIA_ARRANQUE_NX_PLC.md). La [guía de implementación V3](Guia_Implementacion_Kuajo_V3.pdf) cubre la integración de los tres portátiles.
+Para abrir y probar la simulación NX–PLC en otro computador, sigue la [guía de arranque](GUIA_ARRANQUE_NX_PLC.md). La [guía de implementación V3](Guia_Implementacion_Kuajo_V3.pdf) cubre la integración de los tres portátiles. El flujo y los archivos de arranque están en [Node-RED de PC1](08_nodered/pc1/README.md).
 
 | Entregable | Archivo | Descripción |
 |:--|:--|:--|
