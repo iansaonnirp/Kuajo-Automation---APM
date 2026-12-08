@@ -2,10 +2,10 @@
 
 ## 1. Descargar el proyecto
 
-Si ya tienes el repositorio, abre una terminal en su carpeta y ejecuta `git pull --ff-only`. Si lo vas a clonar por primera vez y ya tienes acceso SSH a GitHub, ejecuta:
+Si ya tienes el repositorio, abre una terminal en su carpeta y ejecuta `git pull --ff-only`. Para clonar la versión publicada con los ajustes de NX y PC1, usa el fork del proyecto:
 
 ```powershell
-git clone git@github.com:kuajoautomation/Kuajo-Automation---APM.git
+git clone https://github.com/iansaonnirp/Kuajo-Automation---APM.git
 Set-Location Kuajo-Automation---APM
 ```
 
